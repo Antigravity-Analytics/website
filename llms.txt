@@ -1,6 +1,6 @@
 # Antigravity Analytics
 
-> Antigravity Analytics Private Limited builds operational software for real-world businesses, deploys inside live workflows, and structures the physical truth machines will eventually learn from. Product 01 is Mise, the kitchen back-office system. Incorporated in India (DPIIT-recognized startup) and operating from Ontario, Canada.
+> Antigravity Analytics Private Limited builds operational software for real-world businesses, deploys inside live workflows, and structures the physical truth machines will eventually learn from. Product 01 is Mise, the kitchen back-office system. Incorporated in India (DPIIT-authorised startup), backed by NVIDIA Inception, Microsoft for Startups, AWS Activate, and Cartesia Startups Grant, and operating from Ontario, Canada.
 
 ## Pages
 

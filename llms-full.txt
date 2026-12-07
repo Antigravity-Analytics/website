@@ -108,10 +108,13 @@ Earth is the training ground. We are partnering with patient capital, technical 
 - **Investors / Patient Capital:** endowing@antigrav.si
 - **Hardware & Proving Grounds:** https://antigrav.si/partner
 
-## Program & Grant Memberships
+## Institutional Recognition & Startup Grants
 
-- **NVIDIA Inception:** Program Member
-- **Cartesia:** Cartesia Startups Grant recipient (https://cartesia.ai)
+- **NVIDIA Inception Program:** Program Member (https://antigrav.si/#recognition)
+- **Microsoft for Startups Founders Hub:** Microsoft Startup Grant Recipient
+- **AWS Activate (Amazon Web Services):** Amazon Startup Grant Recipient
+- **Cartesia Startups Grant:** Grant Recipient (https://cartesia.ai)
+- **DPIIT Authorised Startup:** Department for Promotion of Industry and Internal Trade, Startup India (Government of India)
 
 ## Governance & Measurement
 

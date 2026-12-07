@@ -25,7 +25,7 @@
   <meta name="twitter:description" content="Operational software, live field deployments, and structured physical-work data." />
   <meta name="twitter:image" content="https://antigrav.si/og/antigrav-og-home.png" />
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2305070A'/%3E%3Crect x='31.4' y='18.3' width='37.5' height='3.9' fill='%23FFFFFF'/%3E%3Cpath d='M50 27.5L22.95 83.3L31.37 83.3L50 36.3L68.63 83.3L77.05 83.3Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23000000'/%3E%3Crect x='31.25' y='18.26' width='37.70' height='3.91' fill='%23FFFFFF'/%3E%3Cpath d='M50 27.44L22.85 83.30L31.25 83.30L50 36.04L68.85 83.30L77.25 83.30Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
 
   <!-- Fonts: Inter, Space Grotesk, IBM Plex Mono (matches live repo typography) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,6 +40,7 @@
     "name": "Antigravity Analytics",
     "legalName": "Antigravity Analytics Private Limited",
     "url": "https://antigrav.si/",
+    "logo": "https://antigrav.si/antigrav-mark.svg",
     "email": "hello@antigrav.si",
     "description": "Operational software, live field deployments, and structured physical-work intelligence for real-world industries.",
     "sameAs": [
@@ -212,7 +213,7 @@
       font-family: var(--font-mono); font-size: 12px; font-weight: 500;
       letter-spacing: 0.16em; text-transform: uppercase; color: #FFFFFF;
     }
-    .brand-mark { width: 20px; height: 20px; display: block; }
+    .brand-mark { width: 22px; height: 25px; display: block; flex-shrink: 0; }
     .nav-links { display: flex; align-items: center; gap: 28px; }
     .nav-link {
       font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em;
@@ -643,40 +644,161 @@
     }
     .copy-chip:hover { border-color: var(--border-strong); color: #FFFFFF; }
 
+    /* Recognition & Startup Grants (Rotating Section) */
+    .recognition-section {
+      padding: 96px 0; border-top: 1px solid var(--border-subtle);
+      background: #080A0D; scroll-margin-top: var(--nav-h);
+    }
+    .rec-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap; margin-bottom: 32px;
+    }
+    .rec-head > div:first-child { flex: 1 1 560px; max-width: 680px; }
+    .rec-controls {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-secondary);
+    }
+    .rec-ctrl-btn {
+      min-width: 34px; height: 34px; padding: 0 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border-med); border-radius: var(--radius);
+      color: var(--text-primary); font-family: var(--font-mono); font-size: 11px;
+      transition: border-color 0.18s, background 0.18s, color 0.18s;
+    }
+    .rec-ctrl-btn:hover { border-color: #FFFFFF; background: rgba(255,255,255,0.06); }
+    .rec-count { min-width: 56px; text-align: center; color: #FFFFFF; }
+    .rec-stage {
+      background: var(--bg-card); border: 1px solid var(--border-med);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .rec-slide {
+      display: none; grid-template-columns: 268px 1fr; gap: 36px;
+      align-items: center; padding: 36px 40px; min-height: 184px;
+    }
+    .rec-slide.is-active {
+      display: grid; animation: recFadeIn 0.35s var(--ease);
+    }
+    @keyframes recFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: none; }
+    }
+    .rec-badge-frame {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 92px; padding: 8px;
+    }
+    .rec-badge-native {
+      height: 76px; width: auto; max-width: 100%; display: block;
+    }
+    .rec-plate {
+      width: 244px; height: 76px; background: #FFFFFF; border-radius: 6px;
+      padding: 12px 20px; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .rec-plate img { display: block; max-width: 100%; }
+    .rec-plate--cartesia img { width: 154px; height: 22px; }
+    .rec-plate--ms img { width: 162px; height: auto; }
+    .rec-plate--aws img { height: 46px; width: auto; }
+    .rec-plate--dpiit img { height: 42px; width: auto; }
+    .rec-meta { display: flex; flex-direction: column; gap: 8px; }
+    .rec-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent-green);
+    }
+    .rec-kicker::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor;
+    }
+    .rec-kicker--amber { color: var(--accent-amber); }
+    .rec-title {
+      font-family: var(--font-display); font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      font-weight: 600; letter-spacing: -0.02em; color: #FFFFFF;
+    }
+    .rec-desc { font-size: 0.96rem; color: var(--text-secondary); max-width: 620px; line-height: 1.6; }
+    .rec-tabs {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      border-top: 1px solid var(--border-subtle); background: #0A0C10;
+    }
+    .rec-tab {
+      position: relative; padding: 14px 16px; text-align: left;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--text-muted);
+      border-right: 1px solid var(--border-subtle); transition: color 0.18s, background 0.18s;
+    }
+    .rec-tab:last-child { border-right: none; }
+    .rec-tab span { display: block; font-size: 9.5px; color: var(--text-muted); margin-bottom: 3px; }
+    .rec-tab:hover { color: var(--text-primary); background: rgba(255,255,255,0.02); }
+    .rec-tab.is-active { color: #FFFFFF; background: rgba(255,255,255,0.04); }
+    .rec-tab.is-active span { color: var(--text-secondary); }
+    .rec-tab.is-active::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: #FFFFFF; transform-origin: left;
+      animation: recBar 4.2s linear infinite;
+    }
+    .recognition-section.is-paused .rec-tab.is-active::before { animation-play-state: paused; }
+    @keyframes recBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    .rec-marquee {
+      position: relative; margin-top: 16px; overflow: hidden;
+      border: 1px solid var(--border-subtle); border-radius: var(--radius);
+      background: #07080A; padding: 14px 0;
+    }
+    .rec-marquee::before, .rec-marquee::after {
+      content: ""; position: absolute; top: 0; bottom: 0; width: 64px; z-index: 2; pointer-events: none;
+    }
+    .rec-marquee::before { left: 0; background: linear-gradient(90deg, #07080A 0%, transparent 100%); }
+    .rec-marquee::after { right: 0; background: linear-gradient(270deg, #07080A 0%, transparent 100%); }
+    .rec-track {
+      display: flex; width: max-content; gap: 14px; padding-left: 14px;
+      animation: recMarquee 32s linear infinite;
+    }
+    .recognition-section.is-paused .rec-track,
+    .rec-marquee:hover .rec-track,
+    .rec-marquee:focus-within .rec-track { animation-play-state: paused; }
+    @keyframes recMarquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .rec-ticker-item {
+      display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0;
+      padding: 8px 14px 8px 8px; border: 1px solid var(--border-subtle);
+      border-radius: var(--radius); background: #0C0E12;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .rec-ticker-item:hover { border-color: var(--border-strong); background: #12151C; }
+    .rec-ticker-item.is-active { border-color: rgba(255,255,255,0.45); background: #141820; }
+    .rec-chip-native { height: 42px; width: auto; display: block; }
+    .rec-chip-plate {
+      width: 118px; height: 42px; background: #FFFFFF; border-radius: 4px;
+      padding: 6px 10px; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .rec-chip-plate img { display: block; max-width: 100%; }
+    .rec-chip-plate--cartesia img { width: 91px; height: 13px; }
+    .rec-chip-plate--ms img { width: 92px; height: auto; }
+    .rec-chip-plate--aws img { height: 26px; width: auto; }
+    .rec-chip-plate--dpiit img { height: 24px; width: auto; }
+    .rec-chip-label {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-secondary); white-space: nowrap;
+      line-height: 1.3; text-align: left;
+    }
+    .rec-chip-label strong { display: block; color: #FFFFFF; font-weight: 500; font-size: 10.5px; }
+
     /* Footer */
     footer { padding: 56px 0 64px; background: var(--bg-base); }
     .footer-grid {
       display: grid; grid-template-columns: 1.35fr repeat(3, minmax(120px, auto));
       gap: 40px 48px; align-items: start;
     }
-    .footer-left { display: flex; flex-direction: column; gap: 8px; }
-    .footer-legal { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
-    .footer-badges { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; margin-top: 14px; }
-    .nvidia-mark {
-      display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px;
-      border: 1px solid var(--border-subtle); border-radius: var(--radius);
-      opacity: 0.82; transition: opacity 0.2s, border-color 0.2s;
+    .footer-left { display: flex; flex-direction: column; gap: 10px; }
+    .footer-legal { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); max-width: 360px; line-height: 1.55; }
+    .footer-rec-link {
+      align-self: flex-start; margin-top: 4px; padding-bottom: 2px;
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-med);
     }
-    .nvidia-mark:hover { opacity: 1; border-color: var(--border-med); }
-    .nvidia-mark span {
-      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--text-secondary); line-height: 1.25;
-    }
-    .nvidia-mark strong { display: block; color: #FFFFFF; font-weight: 500; font-size: 11px; }
-    .cartesia-mark {
-      display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px;
-      border: 1px solid var(--border-subtle); border-radius: var(--radius);
-      opacity: 0.88; transition: opacity 0.2s, border-color 0.2s;
-    }
-    .cartesia-mark:hover { opacity: 1; border-color: var(--border-med); }
-    .cartesia-pill {
-      display: inline-flex; align-items: center; background: #FFFFFF; padding: 5px 8px; border-radius: 2px;
-    }
-    .cartesia-pill img { width: 98px; height: 14px; display: block; }
-    .cartesia-mark span {
-      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--text-secondary); line-height: 1.25;
-    }
+    .footer-rec-link:hover { color: #FFFFFF; border-color: #FFFFFF; }
     .footer-col { display: flex; flex-direction: column; gap: 8px; }
     .footer-col-title {
       font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em;
@@ -795,6 +917,12 @@
       .gap-grid, .bento-grid, .kit-grid, .research-gate, .footer-grid { grid-template-columns: 1fr; }
       .kit-visual { border-right: none; border-bottom: 1px solid var(--border-subtle); }
       .pwe-layers { grid-template-columns: repeat(2, 1fr); }
+      .rec-slide.is-active { grid-template-columns: 1fr; padding: 28px 24px; gap: 20px; min-height: auto; }
+      .rec-badge-frame { justify-content: flex-start; padding: 0; }
+      .rec-tabs { grid-template-columns: repeat(2, 1fr); }
+      .rec-tab { border-bottom: 1px solid var(--border-subtle); }
+      .rec-tab:nth-child(2n) { border-right: none; }
+      .rec-tab:last-child { grid-column: 1 / -1; border-bottom: none; border-right: none; }
       .staircase-track {
         display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px;
       }
@@ -819,6 +947,8 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .rec-track { animation: none !important; overflow-x: auto; max-width: 100%; }
+      .rec-tab.is-active::before { animation: none !important; }
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
   </style>
@@ -831,9 +961,9 @@
   <header class="site-nav">
     <div class="container nav-inner">
       <a href="/" class="brand" aria-label="Antigravity Analytics Home">
-        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M7 17L17 7M11.5 7H17V12.5" stroke="currentColor" stroke-width="1.6"/>
+        <svg class="brand-mark" viewBox="18 14 64 74" fill="currentColor" aria-hidden="true">
+          <rect x="31.25" y="18.26" width="37.70" height="3.91" />
+          <path d="M50 27.44L22.85 83.30L31.25 83.30L50 36.04L68.85 83.30L77.25 83.30Z" />
         </svg>
         ANTIGRAVITY
       </a>
@@ -1390,6 +1520,172 @@
     </section>
 
     <!-- =======================================================================
+         ROTATING INSTITUTIONAL RECOGNITION & STARTUP GRANTS
+         ======================================================================= -->
+    <section class="recognition-section" id="recognition" aria-labelledby="recognition-title">
+      <div class="container">
+        <div class="rec-head">
+          <div>
+            <div class="eyebrow">Institutional Recognition &amp; Startup Grants</div>
+            <h2 class="h2" id="recognition-title" style="font-size:clamp(1.6rem, 2.8vw, 2.3rem);">
+              Backed by infrastructure programs and sovereign recognition.
+            </h2>
+          </div>
+          <div class="rec-controls" aria-label="Recognition carousel controls">
+            <span class="rec-count" id="recCount">01 / 05</span>
+            <button type="button" class="rec-ctrl-btn" id="recPrev" aria-label="Previous recognition">&larr;</button>
+            <button type="button" class="rec-ctrl-btn" id="recToggle" aria-pressed="false" aria-label="Pause rotation">Pause</button>
+            <button type="button" class="rec-ctrl-btn" id="recNext" aria-label="Next recognition">&rarr;</button>
+          </div>
+        </div>
+
+        <div class="rec-stage" aria-live="off">
+          <article class="rec-slide is-active" data-rec-panel="0">
+            <div class="rec-badge-frame">
+              <img src="/nvidia-inception-badge.svg" alt="NVIDIA Inception Program badge" class="rec-badge-native" width="176" height="76" />
+            </div>
+            <div class="rec-meta">
+              <div class="rec-kicker">Accelerator &middot; Program Member</div>
+              <h3 class="rec-title">NVIDIA Inception Program</h3>
+              <p class="rec-desc">
+                Antigravity Analytics is a member of the NVIDIA Inception program supporting edge vision, accelerated inference, and multimodal physical-work research.
+              </p>
+            </div>
+          </article>
+
+          <article class="rec-slide" data-rec-panel="1">
+            <div class="rec-badge-frame">
+              <div class="rec-plate rec-plate--ms">
+                <img src="/logos/microsoft.svg" alt="Microsoft" width="162" height="35" />
+              </div>
+            </div>
+            <div class="rec-meta">
+              <div class="rec-kicker">Startup Grant Recipient &middot; Founders Hub</div>
+              <h3 class="rec-title">Microsoft for Startups Grant Recipient</h3>
+              <p class="rec-desc">
+                Recipient of Microsoft startup grant backing through Microsoft for Startups Founders Hub for cloud compute, AI model infrastructure, and enterprise reliability.
+              </p>
+            </div>
+          </article>
+
+          <article class="rec-slide" data-rec-panel="2">
+            <div class="rec-badge-frame">
+              <div class="rec-plate rec-plate--aws">
+                <img src="/logos/aws.svg" alt="Amazon Web Services" width="77" height="46" />
+              </div>
+            </div>
+            <div class="rec-meta">
+              <div class="rec-kicker rec-kicker--amber">Cloud Grant Recipient &middot; AWS Activate</div>
+              <h3 class="rec-title">Amazon (AWS) Startup Grant Recipient</h3>
+              <p class="rec-desc">
+                Recipient of Amazon Web Services startup grant credits via AWS Activate powering production telemetry ingestion, storage, and deterministic workflow execution.
+              </p>
+            </div>
+          </article>
+
+          <article class="rec-slide" data-rec-panel="3">
+            <div class="rec-badge-frame">
+              <div class="rec-plate rec-plate--cartesia">
+                <img src="/cartesia-wordmark.svg" alt="Cartesia" width="154" height="22" />
+              </div>
+            </div>
+            <div class="rec-meta">
+              <div class="rec-kicker">Model Grant Recipient &middot; Voice AI</div>
+              <h3 class="rec-title">Cartesia Startups Grant Recipient</h3>
+              <p class="rec-desc">
+                Supported as a Cartesia Startups Grant recipient for low-latency real-time voice interfaces across busy kitchens, service bays, and hands-free capture environments.
+              </p>
+            </div>
+          </article>
+
+          <article class="rec-slide" data-rec-panel="4">
+            <div class="rec-badge-frame">
+              <div class="rec-plate rec-plate--dpiit">
+                <img src="/logos/startupindia.png" alt="Startup India DPIIT" width="189" height="42" />
+              </div>
+            </div>
+            <div class="rec-meta">
+              <div class="rec-kicker rec-kicker--amber">Authorised Startup &middot; Govt. of India</div>
+              <h3 class="rec-title">DPIIT Authorised Startup</h3>
+              <p class="rec-desc">
+                Antigravity Analytics Private Limited is recognised and authorised as a startup by the Department for Promotion of Industry and Internal Trade (DPIIT), Startup India.
+              </p>
+            </div>
+          </article>
+
+          <div class="rec-tabs" role="tablist" aria-label="Select program recognition">
+            <button type="button" class="rec-tab is-active" role="tab" aria-selected="true" data-rec-tab="0">
+              <span>01 / Member</span>
+              NVIDIA Inception
+            </button>
+            <button type="button" class="rec-tab" role="tab" aria-selected="false" data-rec-tab="1">
+              <span>02 / Grant</span>
+              Microsoft Startups
+            </button>
+            <button type="button" class="rec-tab" role="tab" aria-selected="false" data-rec-tab="2">
+              <span>03 / Grant</span>
+              AWS Activate
+            </button>
+            <button type="button" class="rec-tab" role="tab" aria-selected="false" data-rec-tab="3">
+              <span>04 / Grant</span>
+              Cartesia Startups
+            </button>
+            <button type="button" class="rec-tab" role="tab" aria-selected="false" data-rec-tab="4">
+              <span>05 / India</span>
+              DPIIT Authorised
+            </button>
+          </div>
+        </div>
+
+        <div class="rec-marquee" aria-label="Rotating startup programs and grants">
+          <div class="rec-track" id="recTrack">
+            <button type="button" class="rec-ticker-item is-active" data-rec-pick="0">
+              <img src="/nvidia-inception-badge.svg" alt="NVIDIA Inception Program" class="rec-chip-native" width="97" height="42" />
+              <span class="rec-chip-label"><strong>NVIDIA Inception</strong>Program Member</span>
+            </button>
+            <button type="button" class="rec-ticker-item" data-rec-pick="1">
+              <span class="rec-chip-plate rec-chip-plate--ms"><img src="/logos/microsoft.svg" alt="Microsoft" width="92" height="20" /></span>
+              <span class="rec-chip-label"><strong>Microsoft</strong>Startup Grant Recipient</span>
+            </button>
+            <button type="button" class="rec-ticker-item" data-rec-pick="2">
+              <span class="rec-chip-plate rec-chip-plate--aws"><img src="/logos/aws.svg" alt="Amazon Web Services" width="43" height="26" /></span>
+              <span class="rec-chip-label"><strong>AWS Activate</strong>Amazon Startup Grant</span>
+            </button>
+            <button type="button" class="rec-ticker-item" data-rec-pick="3">
+              <span class="rec-chip-plate rec-chip-plate--cartesia"><img src="/cartesia-wordmark.svg" alt="Cartesia" width="91" height="13" /></span>
+              <span class="rec-chip-label"><strong>Cartesia Startups</strong>Grant Recipient</span>
+            </button>
+            <button type="button" class="rec-ticker-item" data-rec-pick="4">
+              <span class="rec-chip-plate rec-chip-plate--dpiit"><img src="/logos/startupindia.png" alt="Startup India DPIIT" width="108" height="24" /></span>
+              <span class="rec-chip-label"><strong>DPIIT India</strong>Authorised Startup</span>
+            </button>
+            <!-- Seamless duplicate set for continuous marquee rotation -->
+            <button type="button" class="rec-ticker-item" data-rec-pick="0" aria-hidden="true" tabindex="-1">
+              <img src="/nvidia-inception-badge.svg" alt="" class="rec-chip-native" width="97" height="42" />
+              <span class="rec-chip-label"><strong>NVIDIA Inception</strong>Program Member</span>
+            </button>
+            <button type="button" class="rec-ticker-item" data-rec-pick="1" aria-hidden="true" tabindex="-1">
+              <span class="rec-chip-plate rec-chip-plate--ms"><img src="/logos/microsoft.svg" alt="" width="92" height="20" /></span>
+              <span class="rec-chip-label"><strong>Microsoft</strong>Startup Grant Recipient</span>
+            </button>
+            <button type="button" class="rec-ticker-item" data-rec-pick="2" aria-hidden="true" tabindex="-1">
+              <span class="rec-chip-plate rec-chip-plate--aws"><img src="/logos/aws.svg" alt="" width="43" height="26" /></span>
+              <span class="rec-chip-label"><strong>AWS Activate</strong>Amazon Startup Grant</span>
+            </button>
+            <button type="button" class="rec-ticker-item" data-rec-pick="3" aria-hidden="true" tabindex="-1">
+              <span class="rec-chip-plate rec-chip-plate--cartesia"><img src="/cartesia-wordmark.svg" alt="" width="91" height="13" /></span>
+              <span class="rec-chip-label"><strong>Cartesia Startups</strong>Grant Recipient</span>
+            </button>
+            <button type="button" class="rec-ticker-item" data-rec-pick="4" aria-hidden="true" tabindex="-1">
+              <span class="rec-chip-plate rec-chip-plate--dpiit"><img src="/logos/startupindia.png" alt="" width="108" height="24" /></span>
+              <span class="rec-chip-label"><strong>DPIIT India</strong>Authorised Startup</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
          SCREEN 5: 05 / THE HORIZON (Mars Punchline)
          ======================================================================= -->
     <section class="horizon" id="horizon">
@@ -1467,31 +1763,22 @@
     </section>
   </main>
 
-  <!-- Clean Monochrome Footer + Grant/Program Lockups -->
+  <!-- Clean Footer -->
   <footer>
     <div class="container footer-grid">
       <div class="footer-left">
-        <div class="brand" style="font-size:11px;">ANTIGRAVITY ANALYTICS PRIVATE LIMITED</div>
-        <div class="footer-legal">&copy; 2026 Antigravity Analytics. Intelligence for the physical world.</div>
-        <div class="footer-badges">
-          <!-- Monochrome Transparent NVIDIA Inception Lockup -->
-          <div class="nvidia-mark" aria-label="NVIDIA Inception Program Member">
-            <svg width="26" height="18" viewBox="0 0 32 22" fill="none" aria-hidden="true">
-              <path d="M13.2 4.4C15.9 3.6 19.6 3.7 23.4 5.9C26.7 7.8 28.8 10.6 29.8 12.1C28.4 13.8 25.3 16.9 20.6 17.8C16.2 18.7 11.7 17.2 8.7 14.3C6.8 12.4 5.7 10.4 5.3 9.4C6.8 8.0 9.6 5.5 13.2 4.4Z" stroke="#F4F4F5" stroke-width="1.5"/>
-              <path d="M11.6 10.8C13.6 8.8 17.4 8.2 21.2 10.5C22.4 11.2 23.3 12.1 23.9 12.8C22.3 14.2 19.3 15.6 15.8 14.8C13.8 14.3 12.4 12.8 11.6 10.8Z" stroke="#A1A1AA" stroke-width="1.3"/>
-              <circle cx="16.4" cy="11.6" r="1.6" fill="#F4F4F5"/>
-            </svg>
-            <span><strong>NVIDIA INCEPTION</strong>Program Member</span>
-          </div>
-
-          <!-- Cartesia Startups Grant Recipient Lockup (Grant Condition) -->
-          <a href="https://cartesia.ai" target="_blank" rel="noopener noreferrer" class="cartesia-mark" aria-label="Cartesia Startups Grant recipient">
-            <span class="cartesia-pill">
-              <img src="/cartesia-wordmark.svg" alt="Cartesia" width="98" height="14" loading="lazy" />
-            </span>
-            <span>Cartesia Startups<br />Grant recipient</span>
-          </a>
+        <div class="brand" style="font-size:11px;">
+          <svg class="brand-mark" style="width:18px;height:20px;" viewBox="18 14 64 74" fill="currentColor" aria-hidden="true">
+            <rect x="31.25" y="18.26" width="37.70" height="3.91" />
+            <path d="M50 27.44L22.85 83.30L31.25 83.30L50 36.04L68.85 83.30L77.25 83.30Z" />
+          </svg>
+          ANTIGRAVITY ANALYTICS PRIVATE LIMITED
         </div>
+        <div class="footer-legal">
+          &copy; 2026 Antigravity Analytics. Intelligence for the physical world.<br />
+          DPIIT-recognised startup (India) &middot; Operating from Ontario, Canada.
+        </div>
+        <a href="#recognition" class="footer-rec-link">Grants &amp; recognitions &uarr;</a>
       </div>
 
       <div class="footer-col">
@@ -1507,6 +1794,7 @@
         <div class="footer-col-title">Company</div>
         <a href="/partner">Partner</a>
         <a href="#leadership">Leadership</a>
+        <a href="#recognition">Recognitions</a>
         <button type="button" data-open-briefing>Contact</button>
         <a href="/privacy">Privacy</a>
         <button type="button" data-dialog-open="cookie-dialog">Cookies</button>
@@ -2113,7 +2401,71 @@
         });
       });
 
-      /* 12. Dialog Controls & Consent Banner (ag-consent-v1) */
+      /* 12. Rotating Recognition & Grant Carousel */
+      const recSection = document.getElementById('recognition');
+      if (recSection) {
+        const recPanels = Array.from(recSection.querySelectorAll('[data-rec-panel]'));
+        const recTabs = Array.from(recSection.querySelectorAll('[data-rec-tab]'));
+        const recTickers = Array.from(recSection.querySelectorAll('[data-rec-pick]'));
+        const recCount = document.getElementById('recCount');
+        const recPrev = document.getElementById('recPrev');
+        const recNext = document.getElementById('recNext');
+        const recToggle = document.getElementById('recToggle');
+        let recIdx = 0;
+        let recPaused = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let recTimer = null;
+
+        function showRec(next) {
+          recIdx = (next + recPanels.length) % recPanels.length;
+          recPanels.forEach((p, idx) => p.classList.toggle('is-active', idx === recIdx));
+          recTabs.forEach((t, idx) => {
+            const on = idx === recIdx;
+            t.classList.toggle('is-active', on);
+            t.setAttribute('aria-selected', String(on));
+          });
+          recTickers.forEach(b => {
+            b.classList.toggle('is-active', Number(b.dataset.recPick) === recIdx);
+          });
+          if (recCount) {
+            recCount.textContent = '0' + (recIdx + 1) + ' / 0' + recPanels.length;
+          }
+        }
+
+        function syncRecTimer() {
+          clearInterval(recTimer);
+          recSection.classList.toggle('is-paused', recPaused);
+          if (recToggle) {
+            recToggle.textContent = recPaused ? 'Play' : 'Pause';
+            recToggle.setAttribute('aria-pressed', String(recPaused));
+            recToggle.setAttribute('aria-label', recPaused ? 'Resume rotation' : 'Pause rotation');
+          }
+          if (!recPaused) {
+            recTimer = setInterval(() => {
+              if (!document.hidden && !recSection.matches(':hover')) {
+                showRec(recIdx + 1);
+              }
+            }, 4200);
+          }
+        }
+
+        recTabs.forEach(t => t.addEventListener('click', () => {
+          showRec(Number(t.dataset.recTab));
+          syncRecTimer();
+        }));
+        recTickers.forEach(b => b.addEventListener('click', () => {
+          showRec(Number(b.dataset.recPick));
+          syncRecTimer();
+        }));
+        if (recPrev) recPrev.addEventListener('click', () => { showRec(recIdx - 1); syncRecTimer(); });
+        if (recNext) recNext.addEventListener('click', () => { showRec(recIdx + 1); syncRecTimer(); });
+        if (recToggle) recToggle.addEventListener('click', () => {
+          recPaused = !recPaused;
+          syncRecTimer();
+        });
+        syncRecTimer();
+      }
+
+      /* 13. Dialog Controls & Consent Banner (ag-consent-v1) */
       document.querySelectorAll('[data-dialog-open]').forEach(function (trigger) {
         trigger.addEventListener('click', function () {
           const dialog = document.getElementById(trigger.dataset.dialogOpen);
