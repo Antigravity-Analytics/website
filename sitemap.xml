@@ -5,6 +5,11 @@
     <loc>https://antigrav.si/</loc>
   </url>
   <url>
+    <loc>https://antigrav.si/research</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://antigrav.si/mise</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://antigrav.si/mise" />
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://antigrav.si/mise-fr" />

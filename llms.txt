@@ -1,13 +1,16 @@
 # Antigravity Analytics
 
-> Antigravity Analytics is a Physical AI company building the intelligence layer for the physical world, starting inside real kitchens. Who: Antigravity Analytics Private Limited, a Physical AI company. What: the intelligence layer for the physical world - back office plus service marketplace for physical businesses first, capture inside those operations second, one brain for a physical body as the end goal. Why: physical work is unmeasured from inside; systems record what was sold and what was ordered, but not what hands did, what was actually used, what was wasted, in what order work happened, or why it failed. How: a staircase of five steps - sell the service, capture inside the work, compare primary data with secondary data from the world, train one brain across jobs and trades, then give it a body through a mechatronics partner first, or our own robots when the economics hold. Product 01 is Mise, the back office for kitchens, now in build. Construction is in research. Mechanics is defined. No paying customers yet, and no Antigravity robot is for sale or in deployment today. End goal: one brain, one general purpose robot - kitchen in the morning, mechanic in the evening, construction at the weekend, and a home version that cooks, repairs, and does mechanic work.
+> Antigravity Analytics Private Limited builds operational software for real-world businesses, deploys inside live workflows, and structures the physical truth machines will eventually learn from. Product 01 is Mise, the kitchen back-office system. Incorporated in India (DPIIT-recognized startup) and operating from Ontario, Canada.
 
 ## Pages
 
-- [Home](https://antigrav.si/index.md): The company, the problem, the staircase, the trades, the capture kit, and the end goal.
+- [Home](https://antigrav.si/index.md): Overview, the gap, live deployments (Mise and modular field systems), the five-step staircase, universal capture kit direction, Physical Work Episode (PWE v0.1) inspector, method, leadership, and the horizon.
+- [Research Log](https://antigrav.si/research.md): Working technical notes on Physical Work Episodes (PWE-01), deterministic human-in-the-loop approval gates (HITL-02), commercial dataset licensing gates (GOV-03), benchmark comparison matrix, schema reference, and experimental validation thresholds.
 - [Mise](https://antigrav.si/mise.md): Product 01. Software that runs the back of a kitchen: recipes, orders, stock, and bills in one place, with a person approving every order before anything is bought.
 - [Mise in French](https://antigrav.si/mise-fr.md): The French (fr-CA) version of the Mise page.
-- [Partner](https://antigrav.si/partner.md): We are interested in partners for the physical step: mechatronics and robotics companies, IoT, sensor, wearable and camera hardware partners, operators and proving grounds, technical and research partners, and institutions.
+- [Enterprise](https://antigrav.si/enterprise): Mise for restaurant groups and chains: SSO via Clerk, per-store roles, audit trail, and Canada-first data handling.
+- [Trust & Security](https://antigrav.si/trust): Encryption, access control, tenant isolation, audit logging, and SOC 2-ready control program under PIPEDA and Quebec Law 25.
+- [Partner](https://antigrav.si/partner.md): Partners for the physical step: mechatronics and robotics companies, IoT, sensor, wearable and camera hardware partners, operators and proving grounds, technical and research partners, and institutions.
 - [Privacy](https://antigrav.si/privacy.md): The website privacy notice.
 
 ## Mise plugin
@@ -17,5 +20,6 @@
 
 ## Contact
 
-- Email: hello@antigrav.si
-- Pricing is not published on the site. Pricing is discussed on a call only.
+- General & Field Deployments: hello@antigrav.si
+- Investors / Patient Capital: endowing@antigrav.si
+- Mise pricing is published on the Mise page (/mise). Everything else is scoped on a briefing call.

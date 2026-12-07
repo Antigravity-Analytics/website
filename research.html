@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research Log — Antigravity Analytics</title>
+  <meta name="description" content="Working engineering notes on Physical Work Episodes, commercial variance, deterministic approval gates, and dataset licensing boundaries." />
+  <link rel="canonical" href="https://antigrav.si/research" />
+  <link rel="alternate" type="text/markdown" href="https://antigrav.si/research.md" />
+  <link rel="describedby" href="https://antigrav.si/llms.txt" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#07080A" />
+
+  <!-- OpenGraph & Social Preview -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Antigravity Analytics" />
+  <meta property="og:url" content="https://antigrav.si/research" />
+  <meta property="og:title" content="Research Log — Antigravity Analytics" />
+  <meta property="og:description" content="Lab data teaches clean examples. Real jobs teach the work. Working notes on Physical Work Episodes, commercial variance & approval gates." />
+  <meta property="og:image" content="https://antigrav.si/og/antigrav-og-research.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Research Log — Antigravity Analytics" />
+  <meta name="twitter:description" content="Working notes on Physical Work Episodes, commercial variance & deterministic approval gates." />
+  <meta name="twitter:image" content="https://antigrav.si/og/antigrav-og-research.png" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2305070A'/%3E%3Crect x='31.4' y='18.3' width='37.5' height='3.9' fill='%23FFFFFF'/%3E%3Cpath d='M50 27.5L22.95 83.3L31.37 83.3L50 36.3L68.63 83.3L77.05 83.3Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+
+  <!-- Fonts: Inter, Space Grotesk, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- MONITORING SLOT 1: SENTRY -->
+  <script src="https://browser.sentry-cdn.com/8.38.0/bundle.min.js" crossorigin="anonymous"></script>
+  <script>
+    if (window.Sentry) {
+      Sentry.init({
+        dsn: "https://64e80ec8f5a4be798e2180b838a5c974@o4512301723615232.ingest.us.sentry.io/4512301782794240",
+        tracesSampleRate: 0
+      });
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #07080A;
+      --bg-elevated: #0C0E12;
+      --bg-card: #101318;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-med: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(255, 255, 255, 0.30);
+      --text-primary: #F4F4F5;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --accent-green: #10B981;
+      --accent-green-dim: rgba(16, 185, 129, 0.14);
+      --accent-amber: #F59E0B;
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --max-w: 1060px;
+      --nav-h: 64px;
+      --radius: 2px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg-base); color: var(--text-primary); }
+    body {
+      font-family: var(--font-sans); background: var(--bg-base); color: var(--text-primary);
+      line-height: 1.68; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    body.consent-open { padding-bottom: var(--consent-h, 72px); }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    :focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+
+    .skip-link {
+      position: absolute; left: 16px; top: -100px; z-index: 999;
+      background: var(--text-primary); color: var(--bg-base);
+      padding: 10px 16px; font-family: var(--font-mono); font-size: 12px;
+    }
+    .skip-link:focus { top: 16px; }
+
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+    .mono { font-family: var(--font-mono); }
+
+    /* Top Nav */
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); z-index: 100;
+      background: rgba(7, 8, 10, 0.86); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 11px;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase; color: #FFFFFF;
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-link {
+      font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-secondary); white-space: nowrap;
+    }
+    .nav-link:hover, .nav-link.active { color: #FFFFFF; }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      border: 1px solid var(--border-med); border-radius: var(--radius); color: #FFFFFF; white-space: nowrap;
+    }
+    .nav-cta:hover { background: #F4F4F5; color: #07080A; border-color: #F4F4F5; }
+
+    /* Blueprint Header */
+    .log-hero {
+      padding: calc(var(--nav-h) + 72px) 0 56px;
+      border-bottom: 1px solid var(--border-subtle);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-secondary); margin-bottom: 16px;
+    }
+    .h1 {
+      font-family: var(--font-display); font-weight: 600;
+      font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+      line-height: 1.08; letter-spacing: -0.03em; color: #FFFFFF; max-width: 780px;
+    }
+    .lead { font-size: 1.06rem; color: var(--text-secondary); max-width: 680px; margin-top: 18px; }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 20px 0; border-bottom: 1px solid var(--border-subtle);
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-pill {
+      min-height: 36px; padding: 0 14px; font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary);
+      border: 1px solid var(--border-subtle); border-radius: var(--radius); transition: all 0.15s;
+    }
+    .filter-pill:hover { border-color: var(--border-med); color: #FFFFFF; }
+    .filter-pill.active { background: #F4F4F5; color: #07080A; border-color: #F4F4F5; font-weight: 500; }
+
+    /* Engineering Notes */
+    .notes-wrap { padding: 48px 0; display: flex; flex-direction: column; gap: 36px; }
+    .note-card {
+      background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius); padding: 36px;
+    }
+    .note-card.hidden { display: none; }
+    .note-meta {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 18px; margin-bottom: 22px; border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .note-tag { color: var(--accent-green); }
+    .note-tag.amber { color: var(--accent-amber); }
+    .note-title {
+      font-family: var(--font-display); font-weight: 600; font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+      line-height: 1.2; letter-spacing: -0.02em; color: #FFFFFF; margin-bottom: 18px;
+    }
+    .note-body { display: flex; flex-direction: column; gap: 16px; max-width: 780px; color: #D4D4D8; font-size: 0.98rem; }
+    .note-body ul, .note-body ol { padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .note-body strong { color: #FFFFFF; font-weight: 600; }
+    .scope-callout {
+      margin-top: 8px; padding: 14px 16px; background: #07080A;
+      border-left: 2px solid var(--border-strong); font-family: var(--font-mono);
+      font-size: 12px; color: var(--text-secondary); line-height: 1.6;
+    }
+
+    /* Data Gap Matrix */
+    .section-block { padding: 56px 0; border-top: 1px solid var(--border-subtle); }
+    .h2 {
+      font-family: var(--font-display); font-weight: 600;
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem); letter-spacing: -0.02em; color: #FFFFFF; margin-bottom: 12px;
+    }
+    .table-wrap { overflow-x: auto; margin-top: 24px; border: 1px solid var(--border-subtle); }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; background: var(--bg-elevated); }
+    th, td { padding: 16px 18px; text-align: left; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+    th {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-muted); background: rgba(255,255,255,0.02);
+    }
+    td { font-size: 0.92rem; color: var(--text-secondary); }
+    td:first-child { font-family: var(--font-mono); font-size: 12px; color: #FFFFFF; white-space: nowrap; }
+    td:last-child { color: #E4E4E7; }
+
+    /* Schema Reference Block */
+    .schema-box {
+      margin-top: 24px; background: #0C0E12; border: 1px solid var(--border-subtle); border-radius: var(--radius);
+    }
+    .schema-head {
+      display: flex; align-items: center; justify-content: space-between; padding: 12px 18px;
+      border-bottom: 1px solid var(--border-subtle); font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary);
+    }
+    .copy-btn {
+      padding: 5px 12px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em;
+      text-transform: uppercase; border: 1px solid var(--border-med); color: #FFFFFF; border-radius: var(--radius);
+    }
+    .copy-btn:hover { background: #F4F4F5; color: #07080A; }
+    .schema-pre {
+      padding: 20px; font-family: var(--font-mono); font-size: 12px; line-height: 1.65;
+      color: #D4D4D8; overflow-x: auto;
+    }
+
+    /* Planning Thresholds */
+    .thresholds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+    .th-card {
+      background: var(--bg-elevated); border: 1px solid var(--border-subtle); padding: 24px;
+    }
+    .th-num { font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: #FFFFFF; }
+    .th-label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; }
+    .th-desc { font-size: 0.9rem; color: var(--text-secondary); margin-top: 12px; }
+
+    /* Footer */
+    footer { padding: 48px 0 56px; border-top: 1px solid var(--border-subtle); }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px 22px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+    .footer-links a:hover, .footer-links button:hover { color: #FFFFFF; }
+
+    /* Cookie Dialog & Banner */
+    .legal-dialog {
+      width: min(860px, calc(100vw - 32px)); max-height: calc(100svh - 32px); overflow: auto;
+      margin: auto; border: 1px solid var(--border-med); background: #0C0E12; color: var(--text-primary);
+      border-radius: var(--radius); padding: 0; box-shadow: 0 24px 90px rgba(0,0,0,0.75);
+    }
+    .legal-dialog::backdrop { background: rgba(4, 5, 7, 0.82); backdrop-filter: blur(8px); }
+    .dialog-inner { padding: 0 28px 32px; }
+    .dialog-top {
+      position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center;
+      gap: 20px; padding: 24px 0 18px; border-bottom: 1px solid var(--border-subtle); background: #0C0E12;
+    }
+    .dialog-close {
+      width: 36px; height: 36px; border: 1px solid var(--border-subtle); color: var(--text-secondary);
+      font-family: var(--font-mono); font-size: 16px; flex-shrink: 0;
+    }
+    .dialog-close:hover { color: #FFFFFF; border-color: var(--border-strong); }
+    .dialog-body { padding-top: 22px; color: var(--text-secondary); font-size: 0.94rem; line-height: 1.65; }
+    .dialog-body h3 { margin: 26px 0 8px; font-family: var(--font-display); font-size: 1.05rem; color: #FFFFFF; }
+    .dialog-body p { margin-bottom: 12px; }
+    .dialog-body a, .dialog-body button[data-consent-reset] {
+      color: #FFFFFF; border-bottom: 1px solid var(--border-strong); font-family: inherit;
+    }
+    .policy-meta {
+      display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 18px;
+      font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted);
+    }
+    .policy-note { padding: 14px 16px; border: 1px solid var(--border-med); background: #07080A; color: var(--text-primary); }
+    .cookie-banner {
+      position: fixed; z-index: 180; left: 0; right: 0; bottom: 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      background: #0C0E12; border-top: 1px solid var(--border-med); padding: 12px 24px;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .cookie-banner[hidden] { display: none; }
+    .cookie-banner.is-closing { opacity: 0; transform: translateY(12px); }
+    .cookie-copy { max-width: 780px; }
+    .cookie-copy strong {
+      display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #FFFFFF; margin-bottom: 4px;
+    }
+    .cookie-copy p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.45; }
+    .cookie-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .cookie-btn {
+      min-height: 36px; padding: 0 14px; font-family: var(--font-mono); font-size: 10.5px;
+      letter-spacing: 0.08em; text-transform: uppercase; border-radius: var(--radius);
+      border: 1px solid var(--border-med); color: var(--text-primary);
+    }
+    .cookie-btn:hover { border-color: #FFFFFF; }
+    .cookie-btn--accept { background: #F4F4F5; color: #07080A; border-color: #F4F4F5; font-weight: 500; }
+    .cookie-btn--accept:hover { background: #FFFFFF; }
+
+    @media (max-width: 768px) {
+      .note-card { padding: 24px 20px; }
+      .thresholds { grid-template-columns: 1fr; }
+      .nav-inner { gap: 10px; }
+      .brand { font-size: 11px; letter-spacing: 0.1em; gap: 8px; }
+      .nav-links { gap: 12px; }
+      .nav-link { font-size: 10.5px; letter-spacing: 0.05em; }
+      .nav-cta { min-height: 32px; padding: 0 10px; font-size: 10.5px; letter-spacing: 0.06em; }
+      .cookie-banner { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 18px; }
+      .cookie-actions { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M7 17L17 7M11.5 7H17V12.5" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        ANTIGRAVITY
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/" class="nav-link">&larr; Overview</a>
+        <a href="/research" class="nav-link active">Research</a>
+        <a href="/mise" class="nav-cta">Mise &nearr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="log-hero">
+      <div class="container">
+        <div class="eyebrow">Antigravity Analytics // Research Log</div>
+        <h1 class="h1">Lab data teaches clean examples. Real jobs teach the work.</h1>
+        <p class="lead">
+          Working technical notes on the Physical Work Episode schema, commercial variance,
+          deterministic human-in-the-loop approval gates, and commercial dataset licensing boundaries.
+        </p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-pills" role="tablist" aria-label="Filter research notes">
+          <button type="button" class="filter-pill active" data-filter="all">All Notes (3)</button>
+          <button type="button" class="filter-pill" data-filter="data">Data Architecture</button>
+          <button type="button" class="filter-pill" data-filter="systems">Approval Systems</button>
+          <button type="button" class="filter-pill" data-filter="governance">Governance</button>
+        </div>
+        <span class="mono" style="font-size:11px; color:var(--text-muted);">LAST UPDATED &middot; DEC 2026</span>
+      </div>
+
+      <div class="notes-wrap">
+        <!-- NOTE 01 -->
+        <article class="note-card" data-category="data" id="note-01">
+          <div class="note-meta">
+            <span>NOTE 01 // ID: PWE-01</span>
+            <span class="note-tag amber">WORKING SPECIFICATION &middot; DEC 2026</span>
+          </div>
+          <h2 class="note-title">Why Clean Lab Datasets Break Under Commercial Variance</h2>
+          <div class="note-body">
+            <p>
+              Public egocentric and robotic manipulation datasets have accelerated embodied AI research, yet models
+              trained primarily on academic corpora fail rapidly when exposed to live commercial operations. The gap
+              is not merely visual domain shift&mdash;it is structural.
+            </p>
+            <p>
+              Lab and crowd-collected recordings are designed around isolated, researcher-prompted tasks (&ldquo;slice tomato,&rdquo;
+              &ldquo;pick up wrench&rdquo;) under stationary conditions. Commercial physical work operates under three coupled
+              dynamics that rarely appear in secondary datasets:
+            </p>
+            <ol>
+              <li>
+                <strong>The Three-Number Divergence:</strong> In a real commercial kitchen, volume prepped, volume sold
+                through the POS, and volume lost to trim, over-portioning, or spoilage are three distinct quantities.
+                Conventional enterprise software records only sales and supplier invoices, leaving physical execution invisible.
+              </li>
+              <li>
+                <strong>Interrupt-Driven Sequencing:</strong> Skilled operators rarely execute a task linearly from start
+                to finish. Shifts are governed by concurrent queues, mid-task interruptions, ingredient substitutions
+                during stockouts, and live recovery from prep or equipment faults.
+              </li>
+              <li>
+                <strong>Unlinked Economic Outcomes:</strong> A researcher label confirms whether an object moved from point A
+                to point B. It does not record whether the resulting output passed inspection, met grammage tolerances,
+                generated revenue, or triggered costly rework.
+              </li>
+            </ol>
+            <p>
+              To bridge this gap without rebuilding data pipelines for every trade, Antigravity is specifying a unified
+              internal representation&mdash;the <strong>Physical Work Episode (PWE v0.1)</strong>. Each episode binds four
+              synchronized layers into one auditable record: <strong>Observation (obs)</strong>, <strong>Operational Trigger (trigger)</strong>,
+              <strong>Deterministic State Delta (bom_delta)</strong>, and <strong>Commercial Outcome (outcome)</strong>.
+            </p>
+            <div class="scope-callout">
+              Scope note: PWE v0.1 is an active working schema. Capture hardware remains in R&amp;D, and no trained general-purpose physical model is claimed at this stage.
+            </div>
+          </div>
+        </article>
+
+        <!-- NOTE 02 -->
+        <article class="note-card" data-category="systems" id="note-02">
+          <div class="note-meta">
+            <span>NOTE 02 // ID: HITL-02</span>
+            <span class="note-tag">ACTIVE IN DEPLOYMENTS &middot; DEC 2026</span>
+          </div>
+          <h2 class="note-title">Deterministic Approval Gates: Keeping Humans in Command</h2>
+          <div class="note-body">
+            <p>
+              Unconstrained autonomous agents fail quickly in thin-margin physical businesses. In foodservice,
+              construction, or vehicle repair, a single hallucinated unit conversion, misread invoice line, or
+              premature supplier order translates directly into spoiled inventory, halted jobs, and eroded operator trust.
+            </p>
+            <p>
+              Across both Mise and our custom field deployments, Antigravity enforces a strict architectural separation
+              between <strong>computation</strong> and <strong>commitment</strong>:
+            </p>
+            <ul>
+              <li>
+                <strong>Deterministic Core, Zero Silent Guesswork:</strong> Grammage-based recipe bills of materials (BOMs),
+                unit conversions, stock depletion math, and shift variance audits execute through explicit, deterministic
+                logic&mdash;never silent probabilistic estimation. If an input is missing or anomalous, the system flags the
+                gap rather than interpolating an answer.
+              </li>
+              <li>
+                <strong>Evidence-Bound Proposals:</strong> Whenever inventory crosses a reorder threshold or a shift variance
+                breaches tolerance, the system compiles the full calculation lineage (verified POS sales &times; recipe BOM &minus;
+                physical stock count = proposed order quantity) and presents it as a structured draft.
+              </li>
+              <li>
+                <strong>Single-Tap Commit Gate:</strong> No external side effect&mdash;sending a vendor purchase order,
+                approving a work package, or committing a ledger adjustment&mdash;executes without explicit human sign-off.
+              </li>
+              <li>
+                <strong>Human Overrides as High-Value Signal:</strong> Operators routinely possess context invisible to software:
+                an incoming storm, a nearby event, an unreliable supplier batch, or an equipment issue. When an operator edits
+                or rejects a proposal, the delta is logged alongside its context&mdash;turning daily governance into structured
+                training signal on real-world judgment.
+              </li>
+            </ul>
+            <p>
+              Software earns its place inside a physical business by removing arithmetic drudgery while leaving
+              accountability unambiguously with the operator.
+            </p>
+          </div>
+        </article>
+
+        <!-- NOTE 03 -->
+        <article class="note-card" data-category="governance" id="note-03">
+          <div class="note-meta">
+            <span>NOTE 03 // ID: GOV-03</span>
+            <span class="note-tag">ACTIVE POLICY &middot; DEC 2026</span>
+          </div>
+          <h2 class="note-title">Commercial Dataset Licensing Gates &amp; Validation Thresholds</h2>
+          <div class="note-body">
+            <p>
+              Embodied AI programs frequently treat public research corpora as a single interchangeable pool. In practice,
+              licensing terms vary sharply across major egocentric and manipulation benchmarks: several widely cited datasets
+              carry non-commercial (CC BY-NC), academic-only, or provisional license restrictions that create downstream legal
+              contamination if mixed indiscriminately into commercial training pipelines.
+            </p>
+            <ul>
+              <li>
+                <strong>Secondary (Public) Data Gate:</strong> Every external dataset undergoes a documented license audit
+                before download or preprocessing. Non-commercial corpora are strictly segregated from commercial model weights
+                and used only within permitted evaluation or comparative benchmarking boundaries.
+              </li>
+              <li>
+                <strong>Primary (Field) Consent Provenance:</strong> Any future field capture deployed through partner
+                operations is governed from day one by explicit customer and worker consent agreements structured for both
+                operational diagnostics and commercial model training, preserving clean IP provenance from Episode 001.
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <!-- Data Gap Matrix -->
+      <section class="section-block" id="matrix">
+        <div class="eyebrow">Comparative Matrix</div>
+        <h2 class="h2">Secondary Benchmarks vs. Primary Field Work</h2>
+        <p class="lead" style="margin-top:8px;">
+          Measured properly, the structural gap between lab corpora and live commercial operations is the core technical asset.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Secondary / Lab Datasets</th>
+                <th>Primary Commercial Field Data</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Task Scope</td>
+                <td>Isolated activity prompted and filmed to be studied.</td>
+                <td>Full commercial job with prep, interruptions, and customers waiting.</td>
+              </tr>
+              <tr>
+                <td>Sequence</td>
+                <td>Clean, linear steps executed in tidy order.</td>
+                <td>Real-world order including stockouts, waiting, substitutions, and rework.</td>
+              </tr>
+              <tr>
+                <td>Failure Modes</td>
+                <td>Rare, and frequently trimmed or discarded before release.</td>
+                <td>Faults, spoilage, equipment hiccups, and the exact operator recovery.</td>
+              </tr>
+              <tr>
+                <td>Outcome Label</td>
+                <td>Post-hoc classification assigned by an annotator.</td>
+                <td>Sold, accepted, paid, wasted, or redone&mdash;pulled from the business ledger.</td>
+              </tr>
+              <tr>
+                <td>Hands &amp; Tools</td>
+                <td>Visually present; rarely captured with synchronized kinematics.</td>
+                <td>Gloves, tools, and material consumption measured together by design.</td>
+              </tr>
+              <tr>
+                <td>Rights &amp; IP</td>
+                <td>Governed by academic licenses that may bar commercial use.</td>
+                <td>Explicit partner and worker agreements structured for commercial training.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Reference PWE Schema -->
+      <section class="section-block" id="schema">
+        <div class="eyebrow">Working Specification</div>
+        <h2 class="h2">Physical Work Episode (PWE v0.1) Reference Structure</h2>
+        <div class="schema-box">
+          <div class="schema-head">
+            <span>pwe.schema.v0.1.json</span>
+            <button type="button" class="copy-btn" id="copySchemaBtn">Copy JSON</button>
+          </div>
+          <pre class="schema-pre" id="schemaPre">{
+  "schema": "antigravity.pwe.v0.1",
+  "episode_id": "pwe_2026_12_07_004082",
+  "trade": "commercial_kitchen",
+  "clock_sync": { "protocol": "PTP", "max_drift_ms": 2.0 },
+  "trigger": {
+    "source": "pos_ledger",
+    "reference_id": "POS-4082",
+    "timestamp_utc": "2026-12-07T08:14:22.104Z"
+  },
+  "observation": {
+    "egocentric_rgb_fps": 60,
+    "hand_kinematics_hz": 60,
+    "room_context_cams": 2,
+    "interruptions_logged": 1
+  },
+  "deterministic_bom": {
+    "recipe_version": "v2.4",
+    "material_deltas": [
+      { "sku": "MILK-WHOLE-325", "delta_ml": -480, "method": "exact_bom" },
+      { "sku": "TEA-LEAF-ASSAM", "delta_g": -36, "method": "exact_bom" }
+    ],
+    "variance_flag_pct": -2.4
+  },
+  "commit_gate": {
+    "proposed_action": "DRAFT_PO_1042",
+    "human_signoff_required": true,
+    "operator_decision": "APPROVED_1TAP",
+    "override_delta": null
+  }
+}</pre>
+        </div>
+      </section>
+
+      <!-- Planning Thresholds -->
+      <section class="section-block" id="thresholds">
+        <div class="eyebrow">Experimental Planning Model</div>
+        <h2 class="h2">Validation Thresholds</h2>
+        <p class="lead" style="margin-top:8px;">
+          Internal planning milestones used to design our validation experiments&mdash;not a dataset volume claimed today.
+        </p>
+
+        <div class="thresholds">
+          <div class="th-card">
+            <div class="th-num">100</div>
+            <div class="th-label">Episodes &middot; Phase A</div>
+            <p class="th-desc">Validate PWE v0.1 schema integrity, sensor-to-POS clock sync, and end-to-end ingestion reliability.</p>
+          </div>
+          <div class="th-card">
+            <div class="th-num">1,000</div>
+            <div class="th-label">Episodes &middot; Phase B</div>
+            <p class="th-desc">Quantify the empirical distribution gap between clean secondary benchmarks and live commercial variance, trade by trade.</p>
+          </div>
+          <div class="th-card">
+            <div class="th-num">10,000</div>
+            <div class="th-label">Episodes &middot; Phase C</div>
+            <p class="th-desc">Evaluate cross-site skill transfer and error-recovery robustness across distinct physical sites and operator styles.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="mono" style="font-size:11px; color:var(--text-muted);">
+        &copy; 2026 Antigravity Analytics Private Limited
+      </div>
+      <div class="footer-links">
+        <a href="/">Overview</a>
+        <a href="/mise">Mise</a>
+        <a href="https://demo.mise.antigrav.si/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+        <a href="/partner">Partner</a>
+        <a href="/enterprise">Enterprise</a>
+        <a href="/trust">Trust</a>
+        <a href="/privacy">Privacy</a>
+        <button type="button" data-dialog-open="cookie-dialog">Cookies</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="legal-dialog" id="cookie-dialog" aria-labelledby="cookie-title">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <h2 class="h2" id="cookie-title" style="font-size:1.5rem;">Cookie &amp; analytics policy</h2>
+        <button class="dialog-close" type="button" data-dialog-close aria-label="Close cookie and analytics policy">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <div class="policy-meta"><span>Last updated 30 October 2026</span><span>Version 1.2</span></div>
+        <div class="policy-note">
+          <strong>Current status:</strong> Simple Analytics runs for all visitors without cookies or personal data. The Meta Pixel loads only after you accept in the cookie banner. No TikTok pixel is installed.
+        </div>
+        <h3>Consent &amp; Controls</h3>
+        <p><button type="button" data-consent-reset>Reset my banner choice</button> re-opens the banner so you can change your answer. See the full <a href="/privacy">Privacy notice</a> or write to <a href="mailto:hello@antigrav.si?subject=Cookie%20and%20analytics%20question">hello@antigrav.si</a>.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <aside class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-heading">
+    <div class="cookie-copy">
+      <strong id="cookie-heading">Cookies &amp; measurement</strong>
+      <p>
+        Privacy-first analytics (Simple Analytics) is active for every visit with no cookies or personal data.
+        With your consent, the Meta Pixel also loads to measure campaigns. Declining keeps it off.
+      </p>
+    </div>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-dialog-open="cookie-dialog">Cookie Policy</button>
+      <button type="button" class="cookie-btn" id="cookie-decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" id="cookie-accept">Accept</button>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Filter pills */
+      const pills = document.querySelectorAll('.filter-pill');
+      const cards = document.querySelectorAll('.note-card');
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const cat = pill.dataset.filter;
+          pills.forEach((p) => p.classList.toggle('active', p === pill));
+          cards.forEach((c) => {
+            c.classList.toggle('hidden', cat !== 'all' && c.dataset.category !== cat);
+          });
+        });
+      });
+
+      /* Copy JSON schema */
+      const copyBtn = document.getElementById('copySchemaBtn');
+      const schemaPre = document.getElementById('schemaPre');
+      if (copyBtn && schemaPre) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(schemaPre.textContent);
+            copyBtn.textContent = 'Copied ✓';
+            setTimeout(() => { copyBtn.textContent = 'Copy JSON'; }, 1800);
+          } catch (e) {
+            copyBtn.textContent = 'Select & Copy';
+          }
+        });
+      }
+
+      /* Dialog controls */
+      document.querySelectorAll('[data-dialog-open]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const dialog = document.getElementById(trigger.dataset.dialogOpen);
+          if (!dialog) return;
+          if (typeof dialog.showModal === 'function') {
+            if (!dialog.open) dialog.showModal();
+          } else {
+            dialog.setAttribute('open', '');
+          }
+          const close = dialog.querySelector('[data-dialog-close]');
+          if (close) close.focus();
+        });
+      });
+      document.querySelectorAll('[data-dialog-close]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const dialog = btn.closest('dialog');
+          if (dialog && typeof dialog.close === 'function') dialog.close();
+          else if (dialog) dialog.removeAttribute('open');
+        });
+      });
+      document.querySelectorAll('dialog').forEach((dialog) => {
+        dialog.addEventListener('click', (event) => {
+          if (event.target === dialog) {
+            if (typeof dialog.close === 'function') dialog.close();
+            else dialog.removeAttribute('open');
+          }
+        });
+      });
+    })();
+  </script>
+
+  <script defer src="/web-vitals.js"></script>
+  <script>
+    (function () {
+      function send(m) {
+        try {
+          if (window.sa_event) {
+            window.sa_event('web_vital_' + m.name.toLowerCase(), {
+              value: Math.round(m.value * 1000) / 1000,
+              rating: m.rating
+            });
+          }
+        } catch (e) {}
+      }
+      function wire() {
+        if (!window.webVitals) return;
+        webVitals.onLCP(send);
+        webVitals.onINP(send);
+        webVitals.onCLS(send);
+      }
+      if (document.readyState === 'complete') wire();
+      else window.addEventListener('load', wire);
+    })();
+  </script>
+  <script data-collect-dnt="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+  <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif?collect-dnt=true" alt="" referrerpolicy="no-referrer-when-downgrade" /></noscript>
+
+  <!-- MONITORING SLOT 2: CONSENT-GATED META PIXEL -->
+  <script>
+    (function () {
+      var META_ID = '1435060284799674', loaded = false;
+      function loadPixels() {
+        if (loaded || !META_ID) return;
+        loaded = true;
+        !function (f, b, e, v, n, t, s) {
+          if (f.fbq) return;
+          n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+          if (!f._fbq) f._fbq = n;
+          n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+          t = b.createElement(e); t.async = !0; t.src = v;
+          s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+        }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', META_ID);
+        fbq('track', 'PageView');
+      }
+      window.__agConsentLoad = loadPixels;
+
+      var cookieBanner = document.getElementById('cookie-banner');
+      var cookieAccept = document.getElementById('cookie-accept');
+      var cookieDecline = document.getElementById('cookie-decline');
+      function measureConsent() {
+        if (!cookieBanner) return;
+        if (cookieBanner.hidden) {
+          document.body.classList.remove('consent-open');
+          document.documentElement.style.removeProperty('--consent-h');
+        } else {
+          document.body.classList.add('consent-open');
+          document.documentElement.style.setProperty('--consent-h', cookieBanner.offsetHeight + 'px');
+        }
+      }
+      function hideBanner() {
+        if (!cookieBanner) return;
+        cookieBanner.classList.add('is-closing');
+        setTimeout(function () {
+          cookieBanner.hidden = true;
+          measureConsent();
+        }, 260);
+      }
+      window.addEventListener('resize', measureConsent);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureConsent);
+
+      var agChoice = null;
+      try { agChoice = localStorage.getItem('ag-consent-v1'); } catch (e) {}
+      if (agChoice && cookieBanner) {
+        cookieBanner.hidden = true;
+        if (agChoice === 'granted') loadPixels();
+      }
+      measureConsent();
+
+      if (cookieAccept) {
+        cookieAccept.addEventListener('click', function () {
+          try { localStorage.setItem('ag-consent-v1', 'granted'); } catch (e) {}
+          loadPixels();
+          hideBanner();
+        });
+      }
+      if (cookieDecline) {
+        cookieDecline.addEventListener('click', function () {
+          try { localStorage.setItem('ag-consent-v1', 'denied'); } catch (e) {}
+          hideBanner();
+        });
+      }
+      document.querySelectorAll('[data-consent-reset]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          try { localStorage.removeItem('ag-consent-v1'); } catch (e) {}
+          if (cookieBanner) {
+            cookieBanner.hidden = false;
+            cookieBanner.classList.remove('is-closing');
+            measureConsent();
+          }
+          var dlg = b.closest('dialog');
+          if (dlg && typeof dlg.close === 'function') dlg.close();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
