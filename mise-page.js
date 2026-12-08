@@ -40,25 +40,28 @@ try{if(sessionStorage.getItem('mise-walk'))markWalk();}catch(e){}
 var answerBox=$('#fitanswer');
 if(answerBox){
   var panels={empty:$('[data-answer="empty"]',answerBox),live:$('[data-answer="live"]',answerBox),notyet:$('[data-answer="notyet"]',answerBox)};
-  var current='empty', shownAt=0, swapping=false;
+  var current='empty', shownAt=0, waitTimer=null, swapTimer=null;
   function showAnswer(key,posName){
+    clearTimeout(waitTimer); clearTimeout(swapTimer);
+    Object.keys(panels).forEach(function(k){ if(panels[k]) panels[k].classList.remove('swapout'); });
     $$('[data-posname]',answerBox).forEach(function(el){el.textContent=posName;});
-    if(key===current||swapping)return;
-    var wait=REDUCED?0:Math.max(0,600-(Date.now()-shownAt));
-    swapping=true;
-    setTimeout(function(){
+    if(key===current)return;
+    var wait=(REDUCED||shownAt===0)?0:Math.max(0,600-(Date.now()-shownAt));
+    waitTimer=setTimeout(function(){
       var from=panels[current], to=panels[key];
-      function swap(){
-        from.hidden=true; from.classList.remove('swapout');
-        to.hidden=false; to.classList.remove('swapin'); void to.offsetWidth; to.classList.add('swapin');
-        current=key; shownAt=Date.now(); swapping=false;
+      if(!to)return;
+      function finish(){
+        Object.keys(panels).forEach(function(k){
+          if(panels[k]){ panels[k].hidden=(k!==key); panels[k].classList.remove('swapout'); }
+        });
+        to.classList.remove('swapin'); void to.offsetWidth; to.classList.add('swapin');
+        current=key; shownAt=Date.now();
       }
-      if(REDUCED){swap();return;}
-      from.classList.add('swapout');
-      setTimeout(swap,170);
+      if(REDUCED){finish();return;}
+      if(from)from.classList.add('swapout');
+      swapTimer=setTimeout(finish,170);
     },wait);
   }
-  shownAt=Date.now();
   $$('.posbtn').forEach(function(btn){
     btn.addEventListener('click',function(){
       $$('.posbtn').forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});
