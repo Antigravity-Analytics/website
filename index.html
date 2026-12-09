@@ -349,6 +349,7 @@
        ========================================================================= */
     .section { padding: 136px 0; }
     .section--compact { padding: 72px 0; }
+    section[id], .credentials-band[id] { scroll-margin-top: calc(var(--nav-h) + 12px); }
 
     /* =========================================================================
        2. THE THESIS (Asymmetric Editorial Split)
@@ -360,6 +361,15 @@
       align-items: start;
     }
     .thesis-left h2 { margin-top: 16px; max-width: 14ch; }
+    .thesis-diagram {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      transition: border-color 220ms var(--ease);
+    }
+    .thesis-diagram:hover { border-color: var(--border-hover); }
     .thesis-right {
       display: flex;
       flex-direction: column;
@@ -397,6 +407,24 @@
       transition: border-color 220ms var(--ease);
     }
     .bento-card:hover { border-color: var(--border-hover); }
+    .card-schematic {
+      background: var(--surface-deep);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .schematic-svg { width: 100%; height: auto; display: block; }
+    @keyframes sigDash {
+      0% { stroke-dashoffset: 64; opacity: 0.22; }
+      45% { opacity: 0.95; }
+      100% { stroke-dashoffset: 0; opacity: 0.22; }
+    }
+    .sig-flow {
+      stroke-dasharray: 8 56;
+      animation: sigDash 3.6s linear infinite;
+    }
+    .sig-flow--slow { animation-duration: 4.8s; }
+    .sig-flow--delay { animation-delay: -1.8s; }
     .bento-top {
       display: flex;
       align-items: center;
@@ -444,9 +472,18 @@
       gap: 20px;
     }
     .arch-step {
-      padding: 24px 0;
+      padding: 24px 0 0;
       border-top: 1px solid var(--border);
     }
+    .arch-diagram {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+      transition: border-color 220ms var(--ease);
+    }
+    .arch-step:hover .arch-diagram { border-color: var(--border-hover); }
     .arch-idx {
       display: inline-flex;
       align-items: center;
@@ -457,19 +494,20 @@
       margin-bottom: 16px;
     }
     .arch-step p {
-      margin-top: 12px;
-      font-size: 17px;
+      margin-top: 10px;
+      font-size: 16px;
       line-height: 1.5;
       color: var(--muted);
-      max-width: 30ch;
+      max-width: 32ch;
     }
     .arch-connector {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding-top: 28px;
+      padding-top: 96px;
     }
-    .arch-connector svg { width: 100%; height: 12px; display: block; }
+    .arch-connector svg.arch-connector--h { width: 100%; height: 14px; display: block; }
+    .arch-connector svg.arch-connector--v { width: 14px; height: 28px; display: none; }
 
     /* =========================================================================
        5. PRODUCT 01: MISE SPOTLIGHT (Apple Product Tile)
@@ -511,6 +549,18 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
     }
+    .mise-flow {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      transition: border-color 220ms var(--ease);
+    }
+    .mise-flow.is-approved { border-color: rgba(255, 77, 0, 0.38); }
+    .mise-flow .gate-ring { transition: stroke 200ms ease, stroke-opacity 200ms ease; }
+    .mise-flow.is-approved .gate-ring { stroke: #FF4D00; stroke-opacity: 0.9; }
+    .mise-flow .gate-label { transition: fill 200ms ease; }
+    .mise-flow.is-approved .gate-label { fill: #F5F7FA; }
     .ui-metric {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -597,9 +647,25 @@
       margin-top: 24px;
     }
     .bullet-list li {
-      padding-left: 16px;
-      border-left: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding-left: 0;
     }
+    .bullet-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--surface-deep);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .bullet-icon svg { width: 18px; height: 18px; display: block; }
     .bullet-list strong {
       display: block;
       font-size: 15px;
@@ -660,6 +726,13 @@
     .cred-text strong { display: block; font-size: 14px; font-weight: 500; color: var(--text); }
     .cred-text span { display: block; font-size: 13px; color: var(--muted); }
     .cred-nav { display: inline-flex; align-items: center; gap: 8px; }
+    .cred-dots { display: inline-flex; align-items: center; gap: 5px; margin: 0 4px; }
+    .cred-dot {
+      width: 14px; height: 2px; border-radius: 2px;
+      background: rgba(255, 255, 255, 0.16);
+      transition: background 180ms ease, width 180ms ease;
+    }
+    .cred-dot.is-active { width: 22px; background: var(--accent); }
     .cred-btn {
       width: 32px; height: 32px;
       border-radius: 9999px;
@@ -800,8 +873,10 @@
     @media (max-width: 960px) {
       .thesis-grid, .bento-grid, .spotlight-tile { grid-template-columns: 1fr; }
       .spotlight-preview { border-right: none; border-bottom: 1px solid var(--border); }
-      .arch-flow { grid-template-columns: 1fr; gap: 24px; }
-      .arch-connector { display: none; }
+      .arch-flow { grid-template-columns: 1fr; gap: 12px; }
+      .arch-connector { padding: 2px 0 6px; justify-content: center; }
+      .arch-connector svg.arch-connector--h { display: none; }
+      .arch-connector svg.arch-connector--v { display: block; }
       .footer-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 768px) {
@@ -832,6 +907,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .motion-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
+      .sig-flow { animation: none !important; stroke-dasharray: none; stroke-opacity: 0.45; }
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
   </style>
@@ -899,6 +975,53 @@
         <div class="thesis-left">
           <div class="eyebrow">01 / The Thesis</div>
           <h2 class="h2">Physical work runs unmeasured.</h2>
+          <div class="thesis-diagram" aria-hidden="true">
+            <svg class="schematic-svg" viewBox="0 0 460 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <text x="12" y="16" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" letter-spacing="0.8">MEASUREMENT COVERAGE</text>
+              <circle cx="332" cy="13" r="2.5" fill="#FF4D00" />
+              <text x="340" y="16" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" letter-spacing="0.8">CONTINUOUS TRUTH</text>
+
+              <!-- Legacy ERP: Sparse Checkpoints -->
+              <text x="12" y="40" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" letter-spacing="0.6" opacity="0.85">LEGACY ERP · SPARSE TICKS</text>
+              <line x1="16" y1="56" x2="444" y2="56" stroke="#8A919C" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 4" />
+              <text x="140" y="51" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.5" text-anchor="middle" opacity="0.55">UNMEASURED GAP</text>
+              <text x="320" y="51" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.5" text-anchor="middle" opacity="0.55">UNMEASURED GAP</text>
+
+              <rect x="49" y="48" width="4" height="16" rx="1" fill="#8A919C" fill-opacity="0.65" />
+              <text x="51" y="75" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">ORDER</text>
+
+              <rect x="228" y="48" width="4" height="16" rx="1" fill="#8A919C" fill-opacity="0.65" />
+              <text x="230" y="75" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">INVOICE</text>
+
+              <rect x="407" y="48" width="4" height="16" rx="1" fill="#8A919C" fill-opacity="0.65" />
+              <text x="409" y="75" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">PAYROLL</text>
+
+              <line x1="12" y1="88" x2="448" y2="88" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1" />
+
+              <!-- Antigravity Core: Continuous Floor Capture -->
+              <text x="12" y="106" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" letter-spacing="0.6">ANTIGRAVITY · POINT-OF-WORK RAIL</text>
+              <line x1="16" y1="124" x2="444" y2="124" stroke="#8A919C" stroke-opacity="0.34" stroke-width="1" />
+              <line class="sig-flow sig-flow--slow" x1="16" y1="124" x2="444" y2="124" stroke="#F5F7FA" stroke-width="1.5" stroke-linecap="round" />
+
+              <rect x="46" y="118" width="12" height="12" rx="2.5" fill="#141922" stroke="#8A919C" stroke-opacity="0.7" stroke-width="1" />
+              <text x="52" y="145" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">RECEIVE</text>
+
+              <rect x="118" y="118" width="12" height="12" rx="2.5" fill="#141922" stroke="#8A919C" stroke-opacity="0.7" stroke-width="1" />
+              <text x="124" y="145" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">COUNT</text>
+
+              <rect x="190" y="118" width="12" height="12" rx="2.5" fill="#141922" stroke="#8A919C" stroke-opacity="0.7" stroke-width="1" />
+              <text x="196" y="145" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">USAGE</text>
+
+              <rect x="262" y="118" width="12" height="12" rx="2.5" fill="#FF4D00" />
+              <text x="268" y="145" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">AUDIT</text>
+
+              <rect x="334" y="118" width="12" height="12" rx="2.5" fill="#141922" stroke="#8A919C" stroke-opacity="0.7" stroke-width="1" />
+              <text x="340" y="145" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">REWORK</text>
+
+              <rect x="406" y="118" width="12" height="12" rx="2.5" fill="#141922" stroke="#F5F7FA" stroke-opacity="0.6" stroke-width="1" />
+              <text x="412" y="145" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">SIGN-OFF</text>
+            </svg>
+          </div>
         </div>
         <div class="thesis-right">
           <p>
@@ -931,6 +1054,32 @@
               </div>
               <p>Deterministic back-office verification for invoices, inventory, and daily operational decisions.</p>
             </div>
+            <div class="card-schematic" aria-hidden="true">
+              <svg class="schematic-svg" viewBox="0 0 420 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="10" width="106" height="28" rx="6" fill="#0C0F14" stroke="#FFFFFF" stroke-opacity="0.1" />
+                <text x="59" y="27" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" text-anchor="middle">POS DEPLETION</text>
+
+                <rect x="6" y="58" width="106" height="28" rx="6" fill="#0C0F14" stroke="#FFFFFF" stroke-opacity="0.1" />
+                <text x="59" y="75" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" text-anchor="middle">RECEIVING SCAN</text>
+
+                <path d="M112 24 H138 V48 H162" stroke="#8A919C" stroke-opacity="0.32" stroke-width="1" />
+                <path d="M112 72 H138 V48 H162" stroke="#8A919C" stroke-opacity="0.32" stroke-width="1" />
+                <path class="sig-flow" d="M112 24 H138 V48 H162" stroke="#F5F7FA" stroke-width="1.4" />
+                <path class="sig-flow sig-flow--delay" d="M112 72 H138 V48 H162" stroke="#F5F7FA" stroke-width="1.4" />
+
+                <rect x="162" y="24" width="110" height="48" rx="8" fill="#0C0F14" stroke="#FF4D00" stroke-opacity="0.45" />
+                <circle cx="177" cy="40" r="3" fill="#FF4D00" />
+                <text x="223" y="43" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" text-anchor="middle">3-WAY AUDIT</text>
+                <text x="217" y="59" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.5" text-anchor="middle">VARIANCE TEST</text>
+
+                <path d="M272 48 H306" stroke="#8A919C" stroke-opacity="0.32" stroke-width="1" />
+                <path class="sig-flow" d="M272 48 H306" stroke="#F5F7FA" stroke-width="1.4" />
+
+                <rect x="306" y="24" width="108" height="48" rx="8" fill="#0C0F14" stroke="#FFFFFF" stroke-opacity="0.14" />
+                <text x="360" y="43" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" text-anchor="middle">PO / DISPUTE</text>
+                <text x="360" y="59" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.5" text-anchor="middle">OPERATOR GATE</text>
+              </svg>
+            </div>
             <a href="/mise" class="card-link">Explore Mise &rarr;</a>
           </article>
 
@@ -942,6 +1091,36 @@
               </div>
               <p>Structured site verification linking contracted scope, physical progress, and billing.</p>
             </div>
+            <div class="card-schematic" aria-hidden="true">
+              <svg class="schematic-svg" viewBox="0 0 420 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <text x="8" y="16" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" letter-spacing="0.6">CONTRACT SCOPE TRACKING</text>
+                <rect x="8" y="24" width="404" height="5" rx="2.5" fill="#0C0F14" stroke="#FFFFFF" stroke-opacity="0.08" />
+                <rect x="8" y="24" width="274" height="5" rx="2.5" fill="#8A919C" fill-opacity="0.45" />
+                <rect x="278" y="21" width="4" height="11" rx="1" fill="#FF4D00" />
+
+                <rect x="8" y="44" width="84" height="40" rx="6" fill="#0C0F14" stroke="#FFFFFF" stroke-opacity="0.1" />
+                <text x="50" y="61" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.5" text-anchor="middle">01</text>
+                <text x="50" y="75" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">SCOPE BOQ</text>
+
+                <line x1="92" y1="64" x2="114" y2="64" stroke="#8A919C" stroke-opacity="0.35" stroke-width="1" />
+                <rect x="114" y="44" width="84" height="40" rx="6" fill="#0C0F14" stroke="#FFFFFF" stroke-opacity="0.1" />
+                <text x="156" y="61" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.5" text-anchor="middle">02</text>
+                <text x="156" y="75" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">SITE PROOF</text>
+
+                <line x1="198" y1="64" x2="220" y2="64" stroke="#8A919C" stroke-opacity="0.35" stroke-width="1" />
+                <line class="sig-flow" x1="92" y1="64" x2="220" y2="64" stroke="#F5F7FA" stroke-width="1.3" />
+
+                <rect x="220" y="44" width="88" height="40" rx="6" fill="#0C0F14" stroke="#FF4D00" stroke-opacity="0.45" />
+                <circle cx="235" cy="58" r="2.5" fill="#FF4D00" />
+                <text x="267" y="61" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.5" text-anchor="middle">03</text>
+                <text x="264" y="75" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">VERIFIED %</text>
+
+                <line x1="308" y1="64" x2="330" y2="64" stroke="#8A919C" stroke-opacity="0.35" stroke-width="1" />
+                <rect x="330" y="44" width="82" height="40" rx="6" fill="#0C0F14" stroke="#FFFFFF" stroke-opacity="0.1" />
+                <text x="371" y="61" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.5" text-anchor="middle">04</text>
+                <text x="371" y="75" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">BILLING</text>
+              </svg>
+            </div>
           </article>
 
           <article class="bento-card">
@@ -952,6 +1131,28 @@
               </div>
               <p>Real-time motion, impact, and workload telemetry captured at the point of play.</p>
             </div>
+            <div class="card-schematic" aria-hidden="true">
+              <svg class="schematic-svg" viewBox="0 0 420 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="10" width="248" height="76" rx="8" fill="#0C0F14" stroke="#FFFFFF" stroke-opacity="0.1" />
+                <line x1="16" y1="30" x2="244" y2="30" stroke="#8A919C" stroke-opacity="0.12" stroke-dasharray="2 3" />
+                <line x1="16" y1="52" x2="244" y2="52" stroke="#8A919C" stroke-opacity="0.18" />
+                <line x1="16" y1="72" x2="244" y2="72" stroke="#8A919C" stroke-opacity="0.12" stroke-dasharray="2 3" />
+
+                <path d="M18 52 H52 L64 42 L76 62 L90 52 H118 L130 22 L142 74 L154 38 L168 55 L186 52 H242" stroke="#8A919C" stroke-opacity="0.55" stroke-width="1.3" stroke-linejoin="round" />
+                <path class="sig-flow sig-flow--slow" d="M18 52 H52 L64 42 L76 62 L90 52 H118 L130 22 L142 74 L154 38 L168 55 L186 52 H242" stroke="#F5F7FA" stroke-width="1.6" stroke-linejoin="round" />
+
+                <circle cx="130" cy="22" r="3.5" fill="#FF4D00" />
+                <text x="142" y="24" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8">PEAK IMPACT</text>
+
+                <line x1="254" y1="48" x2="288" y2="48" stroke="#8A919C" stroke-opacity="0.35" stroke-width="1" />
+                <line class="sig-flow" x1="254" y1="48" x2="288" y2="48" stroke="#F5F7FA" stroke-width="1.4" />
+
+                <rect x="288" y="14" width="126" height="68" rx="8" fill="#0C0F14" stroke="#FFFFFF" stroke-opacity="0.12" />
+                <text x="351" y="37" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" text-anchor="middle">IMU · MOTION</text>
+                <line x1="306" y1="48" x2="396" y2="48" stroke="#FFFFFF" stroke-opacity="0.08" />
+                <text x="351" y="64" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">WORKLOAD LEDGER</text>
+              </svg>
+            </div>
           </article>
 
           <article class="bento-card">
@@ -961,6 +1162,34 @@
                 <span class="status-tag">R&amp;D</span>
               </div>
               <p>Unified relational schema with shared primary/child keys bridging operational software, wearables, IoT, and future autonomous machines.</p>
+            </div>
+            <div class="card-schematic" aria-hidden="true">
+              <svg class="schematic-svg" viewBox="0 0 420 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="10" width="96" height="20" rx="5" fill="#0C0F14" stroke="#FFFFFF" stroke-opacity="0.1" />
+                <text x="54" y="23" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">SOFTWARE OPS</text>
+
+                <rect x="6" y="38" width="96" height="20" rx="5" fill="#0C0F14" stroke="#FFFFFF" stroke-opacity="0.1" />
+                <text x="54" y="51" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">WEARABLES</text>
+
+                <rect x="6" y="66" width="96" height="20" rx="5" fill="#0C0F14" stroke="#FFFFFF" stroke-opacity="0.1" />
+                <text x="54" y="79" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">EDGE IOT</text>
+
+                <path d="M102 20 H134 V48 H162" stroke="#8A919C" stroke-opacity="0.3" stroke-width="1" />
+                <path d="M102 48 H162" stroke="#8A919C" stroke-opacity="0.3" stroke-width="1" />
+                <path d="M102 76 H134 V48 H162" stroke="#8A919C" stroke-opacity="0.3" stroke-width="1" />
+                <path class="sig-flow" d="M102 20 H134 V48 H162" stroke="#F5F7FA" stroke-width="1.3" />
+                <path class="sig-flow sig-flow--delay" d="M102 76 H134 V48 H162" stroke="#F5F7FA" stroke-width="1.3" />
+
+                <rect x="162" y="18" width="108" height="60" rx="8" fill="#0C0F14" stroke="#FF4D00" stroke-opacity="0.45" />
+                <rect x="176" y="42" width="10" height="10" rx="2" fill="#FF4D00" />
+                <text x="225" y="44" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" text-anchor="middle">PK // FK CORE</text>
+                <text x="225" y="59" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.5" text-anchor="middle">SHARED SCHEMA</text>
+
+                <path d="M270 48 H308" stroke="#8A919C" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 3" />
+                <rect x="308" y="24" width="106" height="48" rx="8" fill="#0C0F14" stroke="#FFFFFF" stroke-opacity="0.12" stroke-dasharray="4 3" />
+                <text x="361" y="44" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" text-anchor="middle">MECHATRONICS</text>
+                <text x="361" y="59" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.5" text-anchor="middle">MACHINE ACTUATION</text>
+              </svg>
             </div>
           </article>
         </div>
@@ -977,32 +1206,111 @@
 
         <div class="arch-flow" data-reveal>
           <div class="arch-step">
+            <div class="arch-diagram" aria-hidden="true">
+              <svg class="schematic-svg" viewBox="0 0 320 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="10" width="94" height="18" rx="4" fill="#050505" stroke="#FFFFFF" stroke-opacity="0.1" />
+                <text x="53" y="22" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">WORKFLOW APPS</text>
+                <rect x="6" y="34" width="94" height="18" rx="4" fill="#050505" stroke="#FFFFFF" stroke-opacity="0.1" />
+                <text x="53" y="46" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">IMU &amp; SCALES</text>
+                <rect x="6" y="58" width="94" height="18" rx="4" fill="#050505" stroke="#FFFFFF" stroke-opacity="0.1" />
+                <text x="53" y="70" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">VISION / CAM</text>
+                <rect x="6" y="82" width="94" height="18" rx="4" fill="#050505" stroke="#FFFFFF" stroke-opacity="0.1" />
+                <text x="53" y="94" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">EDGE IOT</text>
+
+                <path d="M100 19 H142 V91 H100" stroke="#8A919C" stroke-opacity="0.3" stroke-width="1" />
+                <line x1="100" y1="43" x2="142" y2="43" stroke="#8A919C" stroke-opacity="0.3" stroke-width="1" />
+                <line x1="100" y1="67" x2="142" y2="67" stroke="#8A919C" stroke-opacity="0.3" stroke-width="1" />
+                <line x1="142" y1="56" x2="184" y2="56" stroke="#8A919C" stroke-opacity="0.38" stroke-width="1" />
+                <path class="sig-flow" d="M100 19 H142 V56 H184" stroke="#F5F7FA" stroke-width="1.4" />
+
+                <rect x="184" y="34" width="130" height="44" rx="7" fill="#050505" stroke="#FFFFFF" stroke-opacity="0.14" />
+                <circle cx="198" cy="56" r="3" fill="#FF4D00" />
+                <text x="254" y="53" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" text-anchor="middle">CAPTURED EVENT</text>
+                <text x="254" y="67" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.5" text-anchor="middle">AT POINT OF WORK</text>
+              </svg>
+            </div>
             <div class="arch-idx"><span class="status-dot" aria-hidden="true"></span>01 / Capture</div>
             <h3 class="h3">Point-of-work records</h3>
             <p>App workflows, sensors, cameras, IoT</p>
           </div>
 
           <div class="arch-connector" aria-hidden="true">
-            <svg viewBox="0 0 48 12" fill="none">
-              <line x1="0" y1="6" x2="48" y2="6" stroke="#8A919C" stroke-opacity="0.25" stroke-width="1" />
-              <line x1="42" y1="2" x2="42" y2="10" stroke="#8A919C" stroke-opacity="0.25" stroke-width="1" />
+            <svg class="arch-connector--h" viewBox="0 0 48 14" fill="none">
+              <line x1="0" y1="7" x2="46" y2="7" stroke="#8A919C" stroke-opacity="0.28" stroke-width="1" />
+              <line class="sig-flow" x1="0" y1="7" x2="46" y2="7" stroke="#F5F7FA" stroke-width="1.5" />
+              <polyline points="41,3 46,7 41,11" stroke="#8A919C" stroke-opacity="0.5" stroke-width="1" fill="none" />
+            </svg>
+            <svg class="arch-connector--v" viewBox="0 0 14 28" fill="none">
+              <line x1="7" y1="0" x2="7" y2="26" stroke="#8A919C" stroke-opacity="0.28" stroke-width="1" />
+              <line class="sig-flow" x1="7" y1="0" x2="7" y2="26" stroke="#F5F7FA" stroke-width="1.5" />
+              <polyline points="3,21 7,26 11,21" stroke="#8A919C" stroke-opacity="0.5" stroke-width="1" fill="none" />
             </svg>
           </div>
 
           <div class="arch-step">
+            <div class="arch-diagram" aria-hidden="true">
+              <svg class="schematic-svg" viewBox="0 0 320 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="14" width="106" height="22" rx="4" fill="#050505" stroke="#FFFFFF" stroke-opacity="0.1" />
+                <text x="59" y="28" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">PK // TRADE ID</text>
+                <rect x="6" y="45" width="106" height="22" rx="4" fill="#050505" stroke="#FFFFFF" stroke-opacity="0.1" />
+                <text x="59" y="59" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">FK // ITEM SKU</text>
+                <rect x="6" y="76" width="106" height="22" rx="4" fill="#050505" stroke="#FFFFFF" stroke-opacity="0.1" />
+                <text x="59" y="90" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">FK // TIMESTAMP</text>
+
+                <path d="M112 25 H138 V56 H162" stroke="#8A919C" stroke-opacity="0.32" stroke-width="1" />
+                <line x1="112" y1="56" x2="162" y2="56" stroke="#8A919C" stroke-opacity="0.32" stroke-width="1" />
+                <path d="M112 87 H138 V56 H162" stroke="#8A919C" stroke-opacity="0.32" stroke-width="1" />
+                <path class="sig-flow sig-flow--delay" d="M112 56 H162" stroke="#F5F7FA" stroke-width="1.4" />
+
+                <rect x="162" y="16" width="152" height="80" rx="8" fill="#050505" stroke="#FF4D00" stroke-opacity="0.42" />
+                <rect x="233" y="28" width="10" height="10" rx="2" fill="#FF4D00" />
+                <text x="238" y="55" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" text-anchor="middle">UNIFIED SCHEMA</text>
+                <text x="238" y="70" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.5" text-anchor="middle">DETERMINISTIC CHECK</text>
+                <line x1="184" y1="82" x2="292" y2="82" stroke="#FFFFFF" stroke-opacity="0.08" />
+              </svg>
+            </div>
             <div class="arch-idx">02 / Unify</div>
             <h3 class="h3">Deterministic verification</h3>
             <p>Shared relational schema &amp; deterministic verification</p>
           </div>
 
           <div class="arch-connector" aria-hidden="true">
-            <svg viewBox="0 0 48 12" fill="none">
-              <line x1="0" y1="6" x2="48" y2="6" stroke="#8A919C" stroke-opacity="0.25" stroke-width="1" />
-              <line x1="42" y1="2" x2="42" y2="10" stroke="#8A919C" stroke-opacity="0.25" stroke-width="1" />
+            <svg class="arch-connector--h" viewBox="0 0 48 14" fill="none">
+              <line x1="0" y1="7" x2="46" y2="7" stroke="#8A919C" stroke-opacity="0.28" stroke-width="1" />
+              <line class="sig-flow sig-flow--delay" x1="0" y1="7" x2="46" y2="7" stroke="#F5F7FA" stroke-width="1.5" />
+              <polyline points="41,3 46,7 41,11" stroke="#8A919C" stroke-opacity="0.5" stroke-width="1" fill="none" />
+            </svg>
+            <svg class="arch-connector--v" viewBox="0 0 14 28" fill="none">
+              <line x1="7" y1="0" x2="7" y2="26" stroke="#8A919C" stroke-opacity="0.28" stroke-width="1" />
+              <line class="sig-flow sig-flow--delay" x1="7" y1="0" x2="7" y2="26" stroke="#F5F7FA" stroke-width="1.5" />
+              <polyline points="3,21 7,26 11,21" stroke="#8A919C" stroke-opacity="0.5" stroke-width="1" fill="none" />
             </svg>
           </div>
 
           <div class="arch-step">
+            <div class="arch-diagram" aria-hidden="true">
+              <svg class="schematic-svg" viewBox="0 0 320 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="6" y1="56" x2="54" y2="56" stroke="#8A919C" stroke-opacity="0.35" stroke-width="1" />
+                <line class="sig-flow" x1="6" y1="56" x2="54" y2="56" stroke="#F5F7FA" stroke-width="1.4" />
+
+                <rect x="54" y="28" width="106" height="56" rx="8" fill="#050505" stroke="#FF4D00" stroke-opacity="0.45" />
+                <circle cx="69" cy="45" r="3" fill="#FF4D00" />
+                <text x="112" y="48" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" text-anchor="middle">OPERATOR</text>
+                <text x="107" y="64" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.5" text-anchor="middle">HUMAN GATE</text>
+
+                <path d="M160 56 H180 V30 H198" stroke="#8A919C" stroke-opacity="0.35" stroke-width="1" />
+                <path class="sig-flow sig-flow--slow" d="M160 56 H180 V30 H198" stroke="#F5F7FA" stroke-width="1.4" />
+                <path d="M160 56 H180 V82 H198" stroke="#8A919C" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="3 3" />
+
+                <rect x="198" y="12" width="116" height="36" rx="6" fill="#050505" stroke="#FFFFFF" stroke-opacity="0.16" />
+                <text x="256" y="28" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">APPROVED PO</text>
+                <text x="256" y="40" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7" text-anchor="middle">VERIFIED TODAY</text>
+
+                <rect x="198" y="64" width="116" height="36" rx="6" fill="#050505" stroke="#FFFFFF" stroke-opacity="0.1" stroke-dasharray="4 3" />
+                <text x="256" y="80" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">AUTONOMOUS</text>
+                <text x="256" y="92" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7" text-anchor="middle">FUTURE ACTION</text>
+              </svg>
+            </div>
             <div class="arch-idx">03 / Act</div>
             <h3 class="h3">Human sign-off first</h3>
             <p>Human-approved decisions today; machine-ready intelligence tomorrow</p>
@@ -1038,6 +1346,31 @@
               </div>
             </div>
 
+            <div class="mise-flow" id="miseFlowDiagram" aria-hidden="true">
+              <svg class="schematic-svg" viewBox="0 0 460 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="8" width="112" height="22" rx="5" fill="#050505" stroke="#FFFFFF" stroke-opacity="0.1" />
+                <text x="62" y="22" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">CONTRACT PO</text>
+                <rect x="6" y="36" width="112" height="22" rx="5" fill="#050505" stroke="#FFFFFF" stroke-opacity="0.1" />
+                <text x="62" y="50" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" text-anchor="middle">VENDOR INV-0417</text>
+
+                <path d="M118 19 H142 V33 H166" stroke="#8A919C" stroke-opacity="0.32" stroke-width="1" />
+                <path d="M118 47 H142 V33 H166" stroke="#8A919C" stroke-opacity="0.32" stroke-width="1" />
+                <path class="sig-flow" d="M118 47 H142 V33 H166" stroke="#F5F7FA" stroke-width="1.4" />
+
+                <rect x="166" y="12" width="122" height="42" rx="7" fill="#050505" stroke="#FF4D00" stroke-opacity="0.45" />
+                <circle cx="180" cy="26" r="2.8" fill="#FF4D00" />
+                <text x="232" y="29" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" text-anchor="middle">ARITHMETIC DIFF</text>
+                <text x="227" y="44" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.5" text-anchor="middle">3-WAY LINE MATCH</text>
+
+                <line x1="288" y1="33" x2="322" y2="33" stroke="#8A919C" stroke-opacity="0.35" stroke-width="1" />
+                <line class="sig-flow sig-flow--delay" x1="288" y1="33" x2="322" y2="33" stroke="#F5F7FA" stroke-width="1.4" />
+
+                <rect class="gate-ring" x="322" y="12" width="132" height="42" rx="7" fill="#050505" stroke="#FFFFFF" stroke-opacity="0.16" />
+                <text x="388" y="29" fill="#F5F7FA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" text-anchor="middle">OPERATOR GATE</text>
+                <text class="gate-label" id="miseGateLabel" x="388" y="44" fill="#8A919C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.5" text-anchor="middle">AWAITING SIGN-OFF</text>
+              </svg>
+            </div>
+
             <div class="ui-invoice">
               <div>
                 <strong>INV-0417 &middot; Whole Milk 4L &times; 12 cases</strong>
@@ -1064,16 +1397,46 @@
               <h2 class="h2">Every morning checked before service starts.</h2>
               <ul class="bullet-list">
                 <li>
-                  <strong>Morning Brief</strong>
-                  <span>Daily stock runway, POS recipe deductions, and flagged items ordered in one calm view.</span>
+                  <span class="bullet-icon" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" fill="none">
+                      <rect x="2.5" y="3" width="13" height="12" rx="2" stroke="#8A919C" stroke-width="1.2" />
+                      <line x1="5.5" y1="7" x2="12.5" y2="7" stroke="#F5F7FA" stroke-width="1.2" />
+                      <line x1="5.5" y1="10.5" x2="10" y2="10.5" stroke="#8A919C" stroke-width="1.2" />
+                      <circle cx="12.5" cy="10.5" r="1.4" fill="#FF4D00" />
+                    </svg>
+                  </span>
+                  <div>
+                    <strong>Morning Brief</strong>
+                    <span>Daily stock runway, POS recipe deductions, and flagged items ordered in one calm view.</span>
+                  </div>
                 </li>
                 <li>
-                  <strong>Deterministic Invoice Verification</strong>
-                  <span>Three-way arithmetic checking purchase orders, receiving counts, and vendor pricing line by line.</span>
+                  <span class="bullet-icon" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" fill="none">
+                      <circle cx="4.5" cy="5" r="1.8" stroke="#8A919C" stroke-width="1.2" />
+                      <circle cx="4.5" cy="13" r="1.8" stroke="#8A919C" stroke-width="1.2" />
+                      <path d="M6.5 5 H9.5 V13 H6.5 M9.5 9 H12.5" stroke="#F5F7FA" stroke-width="1.2" />
+                      <circle cx="14" cy="9" r="1.8" fill="#FF4D00" />
+                    </svg>
+                  </span>
+                  <div>
+                    <strong>Deterministic Invoice Verification</strong>
+                    <span>Three-way arithmetic checking purchase orders, receiving counts, and vendor pricing line by line.</span>
+                  </div>
                 </li>
                 <li>
-                  <strong>Automated Dispute Packets</strong>
-                  <span>Overcharges and short deliveries compiled with supporting line-item evidence ready for vendor review.</span>
+                  <span class="bullet-icon" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" fill="none">
+                      <path d="M4 2.5 H11 L14.5 6 V15.5 H4 Z" stroke="#8A919C" stroke-width="1.2" stroke-linejoin="round" />
+                      <line x1="6.5" y1="9" x2="12" y2="9" stroke="#F5F7FA" stroke-width="1.2" />
+                      <line x1="6.5" y1="12" x2="10.5" y2="12" stroke="#8A919C" stroke-width="1.2" />
+                      <circle cx="12" cy="5.5" r="1.3" fill="#FF4D00" />
+                    </svg>
+                  </span>
+                  <div>
+                    <strong>Automated Dispute Packets</strong>
+                    <span>Overcharges and short deliveries compiled with supporting line-item evidence ready for vendor review.</span>
+                  </div>
                 </li>
               </ul>
             </div>
@@ -1130,6 +1493,13 @@
           </div>
 
           <div class="cred-nav" aria-label="Recognition selector">
+            <span class="cred-dots" id="credDots" aria-hidden="true">
+              <span class="cred-dot is-active"></span>
+              <span class="cred-dot"></span>
+              <span class="cred-dot"></span>
+              <span class="cred-dot"></span>
+              <span class="cred-dot"></span>
+            </span>
             <span class="mono" style="font-size:11px; color:var(--muted); margin-right:4px;" id="credCounter">01 / 05</span>
             <button type="button" class="cred-btn" id="credPrev" aria-label="Previous recognition">&larr;</button>
             <button type="button" class="cred-btn" id="credNext" aria-label="Next recognition">&rarr;</button>
@@ -1274,12 +1644,16 @@
       const approveBtn = document.getElementById('approvePoBtn');
       const statusBadge = document.getElementById('miseStatusBadge');
       const poMeta = document.getElementById('poMetaText');
+      const miseFlow = document.getElementById('miseFlowDiagram');
+      const miseGateLabel = document.getElementById('miseGateLabel');
       let poApproved = false;
       if (approveBtn && statusBadge && poMeta) {
         approveBtn.addEventListener('click', () => {
           poApproved = !poApproved;
           approveBtn.classList.toggle('is-approved', poApproved);
           approveBtn.textContent = poApproved ? 'Approved' : 'Approve 1-Tap';
+          if (miseFlow) miseFlow.classList.toggle('is-approved', poApproved);
+          if (miseGateLabel) miseGateLabel.textContent = poApproved ? 'COMMITTED // LOGGED' : 'AWAITING SIGN-OFF';
           statusBadge.innerHTML = poApproved
             ? 'COMMITTED &middot; AUDIT LOGGED'
             : '<span class="status-dot" style="display:inline-block; vertical-align:middle; margin-right:6px;"></span>AWAITING APPROVAL';
@@ -1291,6 +1665,7 @@
 
       /* 5. Quiet Institutional Credential Rotator */
       const credSlides = Array.from(document.querySelectorAll('[data-cred]'));
+      const credDots = Array.from(document.querySelectorAll('#credDots .cred-dot'));
       const credCounter = document.getElementById('credCounter');
       const credPrev = document.getElementById('credPrev');
       const credNext = document.getElementById('credNext');
@@ -1300,6 +1675,7 @@
         function showCred(next) {
           idx = (next + credSlides.length) % credSlides.length;
           credSlides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+          credDots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
           if (credCounter) credCounter.textContent = '0' + (idx + 1) + ' / 0' + credSlides.length;
         }
         function startCredTimer() {
