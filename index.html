@@ -248,22 +248,35 @@
     .rail-item.active { color: #FFFFFF; }
     .rail-item.active::after { width: 24px; background: #FFFFFF; }
 
+    /* Reveal transitions (fail-open unless .motion-ok is set) */
+    .motion-ok [data-reveal] {
+      opacity: 0; transform: translateY(18px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .motion-ok [data-reveal].is-revealed { opacity: 1; transform: none; }
+
+    @keyframes livePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); opacity: 1; }
+      60% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); opacity: 0.85; }
+    }
+    .eyebrow-dot--pulse { animation: livePulse 2.4s ease-out infinite; }
+
     /* =========================================================================
-       SCREEN 0: HERO (Real Footage Slot + Architectural Grid + Film Grain)
+       SCREEN 0: HERO (Interactive Kinematics Canvas + Live Footage Slot)
        ========================================================================= */
     .hero {
       min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between;
-      padding: calc(var(--nav-h) + 64px) 0 40px; overflow: hidden;
+      padding: calc(var(--nav-h) + 52px) 0 36px; overflow: hidden;
       background: var(--bg-base);
     }
     .hero-bg-grid {
       position: absolute; inset: 0; pointer-events: none; z-index: 0;
       background-image:
-        linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
       background-size: 64px 64px;
-      mask-image: radial-gradient(ellipse 85% 75% at 50% 42%, black 25%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 42%, black 25%, transparent 100%);
+      mask-image: radial-gradient(ellipse 88% 78% at 55% 45%, black 25%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 88% 78% at 55% 45%, black 25%, transparent 100%);
     }
     .hero-video {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
@@ -274,15 +287,42 @@
     .hero-vignette {
       position: absolute; inset: 0; z-index: 1; pointer-events: none;
       background:
-        radial-gradient(circle at 22% 35%, rgba(7,8,10,0.25) 0%, rgba(7,8,10,0.88) 78%),
-        linear-gradient(to bottom, rgba(7,8,10,0.45) 0%, rgba(7,8,10,0.12) 45%, rgba(7,8,10,0.96) 100%);
+        radial-gradient(circle at 22% 35%, rgba(7,8,10,0.2) 0%, rgba(7,8,10,0.86) 80%),
+        linear-gradient(to bottom, rgba(7,8,10,0.45) 0%, rgba(7,8,10,0.08) 45%, rgba(7,8,10,0.96) 100%);
     }
     .hero-grain {
       position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0.035;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
-    .hero-content { position: relative; z-index: 2; max-width: 820px; margin: auto 0; padding: 24px 0 48px; }
-    .hero-content .lead { max-width: 640px; margin: 24px 0 36px; }
+    .hero-grid {
+      position: relative; z-index: 2; flex: 1;
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 36px; align-items: center;
+      padding: 20px 0 36px;
+    }
+    .hero-content { max-width: 640px; }
+    .hero-content .lead { max-width: 540px; margin: 22px 0 34px; }
+    .hero-hud {
+      position: relative; display: flex; flex-direction: column; align-items: stretch;
+    }
+    .hero-canvas-stage {
+      position: relative; width: 100%; height: 420px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-canvas-stage::before, .hero-canvas-stage::after {
+      content: ""; position: absolute; width: 12px; height: 12px; pointer-events: none;
+      border-color: rgba(255,255,255,0.22); border-style: solid;
+    }
+    .hero-canvas-stage::before { top: 0; left: 0; border-width: 1px 0 0 1px; }
+    .hero-canvas-stage::after { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+    #heroCanvas { width: 100%; height: 100%; display: block; transition: opacity 0.5s ease; }
+    .hero-hud.has-video #heroCanvas { opacity: 0.16; }
+    .hero-hud-readout {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-top: 12px; border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-muted);
+    }
+    .hero-hud-readout strong { color: var(--accent-green); font-weight: 500; }
     .hero-controls {
       position: relative; z-index: 2; display: flex; justify-content: flex-end; margin-bottom: 8px;
     }
@@ -296,7 +336,18 @@
     .hero-strip {
       position: relative; z-index: 2;
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-      padding-top: 24px; border-top: 1px solid var(--border-subtle);
+      padding-top: 22px; border-top: 1px solid var(--border-subtle);
+    }
+    .hero-strip::after {
+      content: ""; position: absolute; top: -1px; left: 0; width: 18%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+      animation: heroScan 6s ease-in-out infinite;
+    }
+    @keyframes heroScan {
+      0% { transform: translateX(-100%); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateX(620%); opacity: 0; }
     }
     .strip-item { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
     .strip-label { font-family: var(--font-mono); font-size: 12px; color: var(--text-primary); letter-spacing: 0.04em; }
@@ -304,101 +355,130 @@
     .strip-tag.live { color: var(--accent-green); }
 
     /* =========================================================================
-       SCREEN 1: 01 / THE GAP (Pure Swiss Editorial Rules — Zero Boxed Cards)
+       SCREEN 1: 01 / THE GAP (Live SVG Divergence Signal + Borderless Ledger)
        ========================================================================= */
     .gap-grid {
-      display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: start;
+      display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 64px; align-items: start;
     }
-    .gap-copy .lead { margin-top: 20px; }
-    .gap-ledger { border-top: 1px solid var(--border-med); }
+    .gap-copy .lead { margin-top: 18px; max-width: 440px; }
+    .gap-viz-wrap { display: flex; flex-direction: column; gap: 20px; }
+    .gap-signal-svg {
+      width: 100%; height: auto; display: block;
+      border-top: 1px solid var(--border-med); border-bottom: 1px solid var(--border-subtle);
+      padding: 16px 0;
+    }
+    .gap-signal-bar { transition: width 0.55s var(--ease), x 0.55s var(--ease); }
+    .gap-ledger { display: flex; flex-direction: column; }
     .gap-row {
-      display: grid; grid-template-columns: 132px 1fr; gap: 20px;
-      padding: 24px 0; border-bottom: 1px solid var(--border-subtle);
+      width: 100%; text-align: left;
+      display: grid; grid-template-columns: 140px 1fr auto; gap: 18px; align-items: center;
+      padding: 18px 0; border-bottom: 1px solid var(--border-subtle);
+      transition: opacity 0.2s, border-color 0.2s; opacity: 0.62;
     }
+    .gap-row:hover { opacity: 0.92; }
+    .gap-row.active { opacity: 1; border-bottom-color: rgba(255,255,255,0.28); }
     .gap-sector {
+      display: inline-flex; align-items: center; gap: 10px;
       font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em;
-      text-transform: uppercase; color: #FFFFFF; padding-top: 2px;
+      text-transform: uppercase; color: #FFFFFF;
     }
-    .gap-desc { color: var(--text-secondary); font-size: 0.96rem; line-height: 1.6; }
+    .gap-sector::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .gap-row.active .gap-sector::before { background: var(--accent-amber); transform: scale(1.2); }
+    .gap-metric {
+      font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary);
+    }
+    .gap-delta {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
+      color: var(--accent-amber); white-space: nowrap;
+    }
 
     /* =========================================================================
-       SCREEN 2: 02 / LIVE DEPLOYMENTS (Unified Product + Modular Field Systems)
+       SCREEN 2: 02 / LIVE DEPLOYMENTS (Open Split Hairline Console)
        ========================================================================= */
     .deployments { background: var(--bg-elevated); }
-    .section-head { max-width: 720px; margin-bottom: 48px; }
-    .section-head .lead { margin-top: 14px; }
-    .bento-grid {
-      display: grid; grid-template-columns: 1.32fr 1fr; gap: 20px; align-items: stretch;
+    .section-head { max-width: 720px; margin-bottom: 44px; }
+    .section-head .lead { margin-top: 12px; max-width: 560px; }
+    .deploy-stage {
+      display: grid; grid-template-columns: 1.15fr 1fr;
+      border-top: 1px solid var(--border-med); border-bottom: 1px solid var(--border-med);
     }
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle);
-      border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column;
-      justify-content: space-between; gap: 24px; transition: border-color 0.2s;
+    .deploy-col {
+      padding: 36px 36px 32px 0; display: flex; flex-direction: column;
+      justify-content: space-between; gap: 28px;
     }
-    .card:hover { border-color: var(--border-med); }
+    .deploy-col + .deploy-col {
+      padding: 36px 0 32px 36px; border-left: 1px solid var(--border-subtle);
+    }
     .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .status-pill {
-      display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px;
-      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
-      border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: var(--radius);
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-secondary);
     }
-    .status-pill.live { border-color: rgba(16,185,129,0.35); color: var(--accent-green); background: var(--accent-green-dim); }
-    .status-pill.amber { border-color: rgba(217,119,6,0.35); color: #F59E0B; background: rgba(217,119,6,0.1); }
+    .status-pill.live { color: var(--accent-green); }
 
-    /* Interactive Mise UI Preview Panel */
-    .mise-frame {
-      background: #08090C; border: 1px solid var(--border-subtle); border-radius: var(--radius);
-      overflow: hidden;
-    }
+    /* Open Mise Telemetry Console (Zero Nested Card Boxes) */
+    .mise-console { display: flex; flex-direction: column; gap: 18px; }
     .mise-bar {
-      display: flex; align-items: center; justify-content: space-between; padding: 10px 14px;
-      border-bottom: 1px solid var(--border-subtle); background: rgba(255,255,255,0.015);
+      display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
       font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary);
     }
     .mise-video-wrap { position: relative; display: none; }
     .mise-video-wrap.has-video { display: block; }
-    .mise-video-wrap video { width: 100%; display: block; }
-    .mise-sim { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .mise-video-wrap video { width: 100%; display: block; border-radius: var(--radius); }
+    .mise-curve-svg { width: 100%; height: auto; display: block; }
+    @keyframes curveFlow {
+      to { stroke-dashoffset: -24; }
+    }
+    .curve-dash { stroke-dasharray: 4 4; animation: curveFlow 1.8s linear infinite; }
     .mise-metrics {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);
     }
-    .metric-box {
-      padding: 10px 12px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle);
-    }
-    .metric-k { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .metric-cell { padding: 12px 14px 12px 0; }
+    .metric-cell + .metric-cell { padding-left: 14px; border-left: 1px solid var(--border-subtle); }
+    .metric-k { font-family: var(--font-mono); font-size: 9.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
     .metric-v { font-family: var(--font-mono); font-size: 14px; color: #FFFFFF; margin-top: 4px; }
     .mise-po {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      padding: 12px 14px; border: 1px solid var(--border-med); background: rgba(255,255,255,0.025);
+      padding: 10px 0 4px;
     }
     .po-info { font-family: var(--font-mono); font-size: 11px; line-height: 1.5; }
     .po-info strong { color: #FFFFFF; font-weight: 500; display: block; }
     .po-info span { color: var(--text-secondary); }
     .btn-approve {
-      min-height: 36px; padding: 0 14px; font-family: var(--font-mono); font-size: 11px;
+      min-height: 36px; padding: 0 16px; font-family: var(--font-mono); font-size: 11px;
       letter-spacing: 0.08em; text-transform: uppercase; border-radius: var(--radius);
       background: #F4F4F5; color: #07080A; font-weight: 500; transition: all 0.2s;
     }
-    .btn-approve:hover { background: #FFFFFF; }
+    .btn-approve:hover { background: #FFFFFF; transform: translateY(-1px); }
     .btn-approve.approved {
       background: var(--accent-green-dim); color: var(--accent-green);
-      border: 1px solid rgba(16,185,129,0.4);
+      border: 1px solid rgba(16,185,129,0.4); transform: none;
     }
 
-    /* Modular Primitives Card */
-    .flow-diagram {
-      background: #08090C; border: 1px solid var(--border-subtle); padding: 16px;
-    }
+    /* Animated Pipeline & Hairline Primitives */
+    .flow-diagram { padding: 8px 0; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
     .flow-svg { width: 100%; height: auto; display: block; }
-    .primitives-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .flow-bus { stroke-dasharray: 5 5; animation: curveFlow 1.6s linear infinite; }
+    .primitives-list { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; }
     .primitive-btn {
-      text-align: left; padding: 10px 12px; border: 1px solid var(--border-subtle);
-      background: rgba(255,255,255,0.015); border-radius: var(--radius); transition: all 0.18s;
-      min-height: 44px;
+      position: relative; text-align: left; padding: 10px 0 10px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: all 0.18s; min-height: 44px; opacity: 0.65;
     }
-    .primitive-btn:hover { border-color: var(--border-med); }
-    .primitive-btn.active { border-color: var(--text-primary); background: rgba(255,255,255,0.05); }
-    .primitive-btn .p-idx { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); display: block; }
+    .primitive-btn::before {
+      content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 2px;
+      background: transparent; transition: background 0.18s;
+    }
+    .primitive-btn:hover { opacity: 0.95; }
+    .primitive-btn.active { opacity: 1; }
+    .primitive-btn.active::before { background: var(--accent-green); }
+    .primitive-btn .p-idx { font-family: var(--font-mono); font-size: 9.5px; color: var(--text-muted); display: block; }
     .primitive-btn .p-name { font-size: 12.5px; color: var(--text-primary); font-weight: 500; margin-top: 2px; display: block; }
     .card-actions {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
@@ -417,19 +497,32 @@
        ========================================================================= */
     .architecture {
       background-color: var(--bg-base);
-      background-image: radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
       background-size: 28px 28px;
     }
+    .staircase-rail-wrap { position: relative; margin-bottom: 56px; }
+    .staircase-beam {
+      height: 2px; background: var(--border-subtle); position: relative; overflow: hidden;
+    }
+    .staircase-beam-fill {
+      position: absolute; left: 0; top: 0; bottom: 0; width: 20%;
+      background: linear-gradient(90deg, var(--accent-green), #FFFFFF);
+      transition: width 0.45s var(--ease);
+    }
     .staircase-track {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 36px;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      border-bottom: 1px solid var(--border-subtle);
     }
     .step-card {
-      text-align: left; padding: 20px 18px; background: rgba(12, 14, 18, 0.92);
-      border: 1px solid var(--border-subtle); border-radius: var(--radius);
-      display: flex; flex-direction: column; gap: 10px; transition: all 0.2s;
+      position: relative; text-align: left; padding: 22px 18px 22px 18px;
+      border-right: 1px solid var(--border-subtle);
+      display: flex; flex-direction: column; gap: 8px; transition: background 0.2s, opacity 0.2s;
+      opacity: 0.62;
     }
-    .step-card:hover { border-color: var(--border-med); }
-    .step-card.active { border-color: #F4F4F5; background: #12151C; }
+    .step-card:first-child { padding-left: 0; }
+    .step-card:last-child { border-right: none; padding-right: 0; }
+    .step-card:hover { opacity: 0.92; background: rgba(255,255,255,0.015); }
+    .step-card.active { opacity: 1; background: rgba(255,255,255,0.025); }
     .step-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .step-num { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
     .step-stage { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
@@ -437,40 +530,44 @@
     .step-stage.live { color: var(--accent-green); }
     .step-stage.amber { color: #F59E0B; }
     .step-title { font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: #FFFFFF; }
-    .step-desc { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.5; }
+    .step-desc { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.48; }
 
-    /* Hardware Schematic + Episode Inspector Split Panels */
-    .tech-panel {
-      background: rgba(12, 14, 18, 0.96); border: 1px solid var(--border-subtle);
-      border-radius: var(--radius); margin-top: 24px; overflow: hidden;
+    /* Hardware Schematic + Episode Inspector Open Hairline Sections */
+    .tech-band {
+      border-top: 1px solid var(--border-med); border-bottom: 1px solid var(--border-med);
+      margin-top: 40px; background: rgba(7, 8, 10, 0.72);
     }
     .panel-header {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      padding: 16px 22px; border-bottom: 1px solid var(--border-subtle);
-      background: rgba(255,255,255,0.015);
+      padding: 16px 0; border-bottom: 1px solid var(--border-subtle);
     }
     .panel-title { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #FFFFFF; }
     .panel-sub { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
 
     /* Pelican Kit Layout */
     .kit-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0; }
-    .kit-visual { padding: 24px; border-right: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 14px; }
+    .kit-visual { padding: 24px 28px 24px 0; border-right: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 14px; }
     .kit-svg { width: 100%; height: auto; display: block; }
     .kit-mod { cursor: pointer; transition: all 0.18s; }
     .kit-mod:hover rect, .kit-mod:hover path, .kit-mod:hover circle { stroke: #FFFFFF; }
-    .kit-mod.active .mod-outline { stroke: #F4F4F5; stroke-width: 1.8; fill: rgba(255,255,255,0.08); }
+    .kit-mod.active .mod-outline { stroke: #F4F4F5; stroke-width: 1.6; fill: rgba(255,255,255,0.06); }
+    .kit-reticle { opacity: 0; transition: opacity 0.2s; transform-origin: center; }
+    .kit-mod.active .kit-reticle { opacity: 1; }
+    .kit-sync-wave { stroke-dasharray: 4 6; animation: curveFlow 1.4s linear infinite; }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    .kit-spin { transform-box: fill-box; transform-origin: center; animation: spinSlow 9s linear infinite; }
     .kit-pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .kit-pill {
-      padding: 6px 10px; min-height: 34px; font-family: var(--font-mono); font-size: 10.5px;
+      padding: 6px 10px; min-height: 32px; font-family: var(--font-mono); font-size: 10.5px;
       letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary);
-      border: 1px solid var(--border-subtle); border-radius: var(--radius); transition: all 0.15s;
+      border-bottom: 1px solid var(--border-subtle); transition: all 0.15s;
     }
-    .kit-pill:hover { border-color: var(--border-med); color: #FFFFFF; }
-    .kit-pill.active { background: #F4F4F5; color: #07080A; border-color: #F4F4F5; font-weight: 500; }
-    .kit-readout { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
-    .kit-spec-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+    .kit-pill:hover { color: #FFFFFF; border-color: var(--border-med); }
+    .kit-pill.active { color: #FFFFFF; border-color: var(--accent-green); font-weight: 500; }
+    .kit-readout { padding: 24px 0 24px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+    .kit-spec-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-green); }
     .kit-spec-title { font-family: var(--font-display); font-size: 1.25rem; color: #FFFFFF; margin-top: 6px; }
-    .kit-spec-body { font-size: 0.92rem; color: var(--text-secondary); margin-top: 10px; line-height: 1.6; }
+    .kit-spec-body { font-size: 0.9rem; color: var(--text-secondary); margin-top: 10px; line-height: 1.55; }
     .kit-kv-list { border-top: 1px solid var(--border-subtle); margin-top: 16px; }
     .kit-kv {
       display: flex; justify-content: space-between; gap: 12px; padding: 10px 0;
@@ -478,9 +575,9 @@
     }
     .kit-kv span:first-child { color: var(--text-muted); }
     .kit-kv span:last-child { color: var(--text-primary); text-align: right; }
-    .kit-footnote { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); line-height: 1.5; }
+    .kit-footnote { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); line-height: 1.5; }
 
-    /* Physical Work Episode Inspector */
+    /* Physical Work Episode Inspector (Hairline Oscilloscope) */
     .pwe-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .seg-btn {
       min-height: 32px; padding: 0 12px; font-family: var(--font-mono); font-size: 10.5px;
@@ -488,93 +585,94 @@
       border: 1px solid var(--border-subtle); border-radius: var(--radius); transition: all 0.15s;
     }
     .seg-btn.active { background: #F4F4F5; color: #07080A; border-color: #F4F4F5; font-weight: 500; }
-    .pwe-body { padding: 22px; }
+    .pwe-body { padding: 20px 0 24px; }
     .pwe-timeline-bar {
-      display: flex; align-items: center; gap: 14px; margin-bottom: 16px; flex-wrap: wrap;
+      display: flex; align-items: center; gap: 14px; margin-bottom: 14px; flex-wrap: wrap;
     }
-    .pwe-slider {
-      flex: 1; min-width: 180px; accent-color: #F4F4F5; cursor: pointer;
-    }
+    .pwe-slider { flex: 1; min-width: 180px; accent-color: #F4F4F5; cursor: pointer; }
     .pwe-time { font-family: var(--font-mono); font-size: 12px; color: #FFFFFF; min-width: 84px; text-align: right; }
-    .pwe-keyframes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .pwe-keyframes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .kf-chip {
-      padding: 5px 10px; min-height: 32px; font-family: var(--font-mono); font-size: 10.5px;
-      border: 1px solid var(--border-subtle); color: var(--text-secondary); border-radius: var(--radius);
+      padding: 5px 10px; min-height: 30px; font-family: var(--font-mono); font-size: 10.5px;
+      border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary);
     }
-    .kf-chip.active { border-color: var(--accent-green); color: var(--accent-green); background: var(--accent-green-dim); }
+    .kf-chip.active { border-color: var(--accent-green); color: var(--accent-green); }
     .pwe-canvas-wrap {
-      background: #07080A; border: 1px solid var(--border-subtle); padding: 12px; margin-bottom: 16px;
+      border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 0; margin-bottom: 16px;
     }
-    #pweCanvas { width: 100%; height: 148px; display: block; }
-    .pwe-layers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .pwe-layer {
-      background: #08090C; border: 1px solid var(--border-subtle); padding: 14px;
+    #pweCanvas { width: 100%; height: 168px; display: block; }
+    .pwe-layers {
+      display: grid; grid-template-columns: repeat(4, 1fr);
     }
-    .pwe-layer-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
-    .pwe-layer-v { font-family: var(--font-mono); font-size: 12.5px; color: #FFFFFF; margin-top: 6px; word-break: break-word; }
-    .pwe-layer-sub { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+    .pwe-layer { padding: 12px 16px 8px 0; }
+    .pwe-layer + .pwe-layer { padding-left: 16px; border-left: 1px solid var(--border-subtle); }
+    .pwe-layer-k { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+    .pwe-layer-v { font-family: var(--font-mono); font-size: 12.5px; color: #FFFFFF; margin-top: 5px; word-break: break-word; }
+    .pwe-layer-sub { font-size: 11.5px; color: var(--text-secondary); margin-top: 3px; }
     .pwe-json {
-      display: none; background: #07080A; border: 1px solid var(--border-subtle);
-      padding: 18px; font-family: var(--font-mono); font-size: 12px; line-height: 1.65;
+      display: none; background: #07080A; border-top: 1px solid var(--border-subtle);
+      padding: 18px 0; font-family: var(--font-mono); font-size: 12px; line-height: 1.65;
       color: #D4D4D8; overflow-x: auto; white-space: pre;
     }
     .pwe-json.visible { display: block; }
 
     /* =========================================================================
-       SCREEN 4: 04 / METHOD + RESEARCH GATE + LEADERSHIP
+       SCREEN 4: 04 / METHOD + RESEARCH GATE + FOUNDER
        ========================================================================= */
     .method-section { background: var(--bg-elevated); }
     .principles-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
-      padding: 36px 0 56px; border-top: 1px solid var(--border-subtle);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px;
+      padding: 40px 0 48px; border-top: 1px solid var(--border-subtle);
     }
-    .principle-num { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-bottom: 10px; }
-    .principle-body { font-size: 0.94rem; color: var(--text-secondary); margin-top: 8px; line-height: 1.6; }
+    .principle-glyph { width: 44px; height: 28px; display: block; margin-bottom: 14px; }
+    .principle-num { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); margin-bottom: 8px; }
+    .principle-body { font-size: 0.92rem; color: var(--text-secondary); margin-top: 8px; line-height: 1.55; }
     .research-gate {
-      background: var(--bg-base); border: 1px solid var(--border-med);
-      padding: 40px; display: grid; grid-template-columns: 1.4fr auto; gap: 32px; align-items: center;
+      border-top: 1px solid var(--border-med); border-bottom: 1px solid var(--border-med);
+      padding: 32px 0; display: grid; grid-template-columns: 1.4fr auto; gap: 32px; align-items: center;
     }
-    .research-gate .lead { margin-top: 12px; max-width: 620px; }
+    .research-gate .lead { margin-top: 10px; max-width: 580px; font-size: 0.96rem; }
 
-    /* Leadership block (programme verification) */
+    /* Founder Band (Pure Swiss Hairline — Ganga Singh Only) */
     .leadership-block {
-      margin-top: 64px; padding-top: 56px; border-top: 1px solid var(--border-subtle);
-      scroll-margin-top: var(--nav-h);
+      margin-top: 56px; padding-top: 40px; scroll-margin-top: var(--nav-h);
+      display: grid; grid-template-columns: 1fr auto; gap: 36px; align-items: end;
     }
-    .leadership-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px;
+    .founder-eyebrow {
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent-green); margin-bottom: 10px;
     }
-    .leader-card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle);
-      border-radius: var(--radius); padding: 24px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    .founder-name {
+      font-family: var(--font-display); font-weight: 600;
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem); letter-spacing: -0.02em; color: #FFFFFF;
     }
-    .leader-role {
-      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--accent-green);
+    .founder-bio {
+      font-size: 0.95rem; color: var(--text-secondary); margin-top: 8px; max-width: 560px; line-height: 1.6;
     }
-    .leader-name {
-      font-family: var(--font-display); font-weight: 600; font-size: 1.2rem;
-      color: #FFFFFF; margin-top: 8px;
+    .founder-meta {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 10px; text-align: right;
     }
-    .leader-bio { font-size: 0.92rem; color: var(--text-secondary); margin-top: 8px; line-height: 1.55; }
     .leader-link {
       font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--text-primary);
-      border-bottom: 1px solid var(--border-strong); align-self: flex-start; padding-bottom: 2px;
+      text-transform: uppercase; color: #FFFFFF; border-bottom: 1px solid var(--border-strong); padding-bottom: 2px;
     }
-    .leader-link:hover { color: #FFFFFF; border-color: #FFFFFF; }
+    .leader-link:hover { opacity: 0.78; }
     .leadership-note {
-      margin-top: 20px; font-family: var(--font-mono); font-size: 11px;
-      color: var(--text-muted); line-height: 1.6;
+      font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); line-height: 1.55;
+      max-width: 360px;
     }
 
     /* =========================================================================
-       SCREEN 5: 05 / THE HORIZON (Earned Rusted-Amber Mars Arc)
+       SCREEN 5: 05 / THE HORIZON (Mars Orbital Trajectory Canvas)
        ========================================================================= */
     .horizon {
-      padding: 136px 0 112px; overflow: hidden; background: var(--bg-base);
+      padding: 136px 0 116px; overflow: hidden; background: var(--bg-base);
       border-bottom: 1px solid var(--border-subtle);
+    }
+    #horizonCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 1; opacity: 0.88;
     }
     .mars-arc-wrap {
       position: absolute; left: 50%; bottom: -430px; transform: translateX(-50%);
@@ -586,14 +684,14 @@
       box-shadow: 0 -24px 96px rgba(217, 119, 6, 0.22), inset 0 18px 64px rgba(217, 119, 6, 0.14);
       background: radial-gradient(ellipse at 50% 0%, rgba(217, 119, 6, 0.08) 0%, transparent 62%);
     }
-    .horizon-inner { position: relative; z-index: 2; max-width: 820px; }
+    .horizon-inner { position: relative; z-index: 2; max-width: 780px; }
     .mars-quote {
       font-family: var(--font-display); font-weight: 600;
       font-size: clamp(1.85rem, 3.8vw, 3.15rem);
       line-height: 1.14; letter-spacing: -0.025em; color: #FFFFFF;
-      margin: 12px 0 28px;
+      margin: 12px 0 26px;
     }
-    .horizon-sub { font-size: 1.05rem; color: #D4D4D8; max-width: 620px; margin-bottom: 36px; line-height: 1.65; }
+    .horizon-sub { font-size: 1.02rem; color: #D4D4D8; max-width: 560px; margin-bottom: 34px; line-height: 1.65; }
 
     /* =========================================================================
        DISPATCH & DIRECT CHANNELS
@@ -669,12 +767,11 @@
     .rec-ctrl-btn:hover { border-color: #FFFFFF; background: rgba(255,255,255,0.06); }
     .rec-count { min-width: 56px; text-align: center; color: #FFFFFF; }
     .rec-stage {
-      background: var(--bg-card); border: 1px solid var(--border-med);
-      border-radius: var(--radius); overflow: hidden;
+      border-top: 1px solid var(--border-med); border-bottom: 1px solid var(--border-med);
     }
     .rec-slide {
       display: none; grid-template-columns: 268px 1fr; gap: 36px;
-      align-items: center; padding: 36px 40px; min-height: 184px;
+      align-items: center; padding: 32px 0; min-height: 164px;
     }
     .rec-slide.is-active {
       display: grid; animation: recFadeIn 0.35s var(--ease);
@@ -717,7 +814,7 @@
     .rec-desc { font-size: 0.96rem; color: var(--text-secondary); max-width: 620px; line-height: 1.6; }
     .rec-tabs {
       display: grid; grid-template-columns: repeat(5, 1fr);
-      border-top: 1px solid var(--border-subtle); background: #0A0C10;
+      border-top: 1px solid var(--border-subtle);
     }
     .rec-tab {
       position: relative; padding: 14px 16px; text-align: left;
@@ -725,7 +822,8 @@
       text-transform: uppercase; color: var(--text-muted);
       border-right: 1px solid var(--border-subtle); transition: color 0.18s, background 0.18s;
     }
-    .rec-tab:last-child { border-right: none; }
+    .rec-tab:first-child { padding-left: 0; }
+    .rec-tab:last-child { border-right: none; padding-right: 0; }
     .rec-tab span { display: block; font-size: 9.5px; color: var(--text-muted); margin-bottom: 3px; }
     .rec-tab:hover { color: var(--text-primary); background: rgba(255,255,255,0.02); }
     .rec-tab.is-active { color: #FFFFFF; background: rgba(255,255,255,0.04); }
@@ -739,18 +837,18 @@
     @keyframes recBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
     .rec-marquee {
-      position: relative; margin-top: 16px; overflow: hidden;
-      border: 1px solid var(--border-subtle); border-radius: var(--radius);
-      background: #07080A; padding: 14px 0;
+      position: relative; margin-top: 18px; overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 16px 0;
     }
     .rec-marquee::before, .rec-marquee::after {
       content: ""; position: absolute; top: 0; bottom: 0; width: 64px; z-index: 2; pointer-events: none;
     }
-    .rec-marquee::before { left: 0; background: linear-gradient(90deg, #07080A 0%, transparent 100%); }
-    .rec-marquee::after { right: 0; background: linear-gradient(270deg, #07080A 0%, transparent 100%); }
+    .rec-marquee::before { left: 0; background: linear-gradient(90deg, #080A0D 0%, transparent 100%); }
+    .rec-marquee::after { right: 0; background: linear-gradient(270deg, #080A0D 0%, transparent 100%); }
     .rec-track {
-      display: flex; width: max-content; gap: 14px; padding-left: 14px;
-      animation: recMarquee 32s linear infinite;
+      display: flex; width: max-content; gap: 28px; padding-left: 14px;
+      animation: recMarquee 30s linear infinite;
     }
     .recognition-section.is-paused .rec-track,
     .rec-marquee:hover .rec-track,
@@ -761,12 +859,13 @@
     }
     .rec-ticker-item {
       display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0;
-      padding: 8px 14px 8px 8px; border: 1px solid var(--border-subtle);
-      border-radius: var(--radius); background: #0C0E12;
-      transition: border-color 0.2s, background 0.2s;
+      padding: 6px 4px;
+      transition: transform 0.2s;
     }
-    .rec-ticker-item:hover { border-color: var(--border-strong); background: #12151C; }
-    .rec-ticker-item.is-active { border-color: rgba(255,255,255,0.45); background: #141820; }
+    .rec-ticker-item .rec-chip-label { opacity: 0.68; transition: opacity 0.2s; }
+    .rec-ticker-item:hover { transform: translateY(-1px); }
+    .rec-ticker-item:hover .rec-chip-label,
+    .rec-ticker-item.is-active .rec-chip-label { opacity: 1; }
     .rec-chip-native { height: 42px; width: auto; display: block; }
     .rec-chip-plate {
       width: 118px; height: 42px; background: #FFFFFF; border-radius: 4px;
@@ -914,26 +1013,35 @@
     /* Responsive */
     @media (max-width: 1040px) {
       .section-rail { display: none; }
-      .gap-grid, .bento-grid, .kit-grid, .research-gate, .footer-grid { grid-template-columns: 1fr; }
-      .kit-visual { border-right: none; border-bottom: 1px solid var(--border-subtle); }
+      .hero-grid, .gap-grid, .deploy-stage, .kit-grid, .research-gate, .leadership-block, .footer-grid { grid-template-columns: 1fr; }
+      .hero-canvas-stage { height: 290px; }
+      .deploy-col { padding: 28px 0; }
+      .deploy-col + .deploy-col { padding: 28px 0; border-left: none; border-top: 1px solid var(--border-subtle); }
+      .kit-visual { border-right: none; border-bottom: 1px solid var(--border-subtle); padding: 20px 0; }
+      .kit-readout { padding: 20px 0; }
       .pwe-layers { grid-template-columns: repeat(2, 1fr); }
-      .rec-slide.is-active { grid-template-columns: 1fr; padding: 28px 24px; gap: 20px; min-height: auto; }
+      .pwe-layer { padding: 12px 12px 8px 0; }
+      .pwe-layer + .pwe-layer { border-left: none; border-top: 1px solid var(--border-subtle); padding-left: 0; }
+      .founder-meta { align-items: flex-start; text-align: left; }
+      .rec-slide.is-active { grid-template-columns: 1fr; padding: 24px 0; gap: 18px; min-height: auto; }
       .rec-badge-frame { justify-content: flex-start; padding: 0; }
       .rec-tabs { grid-template-columns: repeat(2, 1fr); }
-      .rec-tab { border-bottom: 1px solid var(--border-subtle); }
+      .rec-tab { border-bottom: 1px solid var(--border-subtle); padding: 12px 10px; }
       .rec-tab:nth-child(2n) { border-right: none; }
       .rec-tab:last-child { grid-column: 1 / -1; border-bottom: none; border-right: none; }
       .staircase-track {
         display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px;
       }
-      .step-card { flex: 0 0 250px; scroll-snap-align: start; }
+      .step-card { flex: 0 0 240px; scroll-snap-align: start; padding: 18px 14px; }
     }
     @media (max-width: 768px) {
       section { padding: 72px 0; }
-      .hero { padding-top: calc(var(--nav-h) + 32px); }
+      .hero { padding-top: calc(var(--nav-h) + 28px); }
       body.consent-open .hero { padding-bottom: calc(24px + var(--consent-h, 110px)); }
-      .hero-strip, .principles-grid, .mise-metrics, .primitives-list, .pwe-layers, .leadership-grid, .dispatch-grid { grid-template-columns: 1fr; }
-      .gap-row { grid-template-columns: 1fr; gap: 6px; }
+      .hero-canvas-stage { height: 240px; }
+      .hero-strip, .principles-grid, .mise-metrics, .primitives-list, .pwe-layers, .dispatch-grid { grid-template-columns: 1fr; }
+      .metric-cell + .metric-cell { padding-left: 0; border-left: none; border-top: 1px solid var(--border-subtle); }
+      .gap-row { grid-template-columns: 1fr; gap: 6px; padding: 14px 0; }
       .nav-links {
         display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
         background: #07080A; border-bottom: 1px solid var(--border-med);
@@ -941,14 +1049,15 @@
       }
       .nav-links.open { display: flex; }
       .nav-toggle { display: inline-flex; }
-      .research-gate { padding: 28px 22px; }
+      .research-gate { padding: 24px 0; }
       .cookie-banner { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 18px; }
       .cookie-actions { flex-wrap: wrap; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .motion-ok [data-reveal] { opacity: 1; transform: none; transition: none; }
       .rec-track { animation: none !important; overflow-x: auto; max-width: 100%; }
-      .rec-tab.is-active::before { animation: none !important; }
+      .rec-tab.is-active::before, .hero-strip::after, .curve-dash, .flow-bus, .kit-sync-wave, .kit-spin, .eyebrow-dot--pulse { animation: none !important; }
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
   </style>
@@ -1023,17 +1132,29 @@
       <div class="hero-grain" aria-hidden="true"></div>
 
       <div class="container" style="display:flex; flex-direction:column; flex:1;">
-        <div class="hero-content">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> Antigravity Analytics</div>
-          <h1 class="h1">Intelligence for work that happens in the physical world.</h1>
-          <p class="lead">
-            We build operational software for real-world businesses, deploy inside live workflows,
-            and structure the physical truth machines will eventually learn from.
-          </p>
-          <div class="btn-row">
-            <a href="/research" class="btn btn-primary">Read the research log &rarr;</a>
-            <a href="/mise" class="btn btn-secondary">Explore Mise &nearr;</a>
-            <button type="button" class="btn btn-ghost" data-open-briefing>Request a briefing</button>
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="eyebrow"><span class="eyebrow-dot eyebrow-dot--pulse"></span> Antigravity Analytics</div>
+            <h1 class="h1">Intelligence for work that happens in the physical world.</h1>
+            <p class="lead">
+              Operational software inside live businesses, turning real physical execution into deterministic ground truth.
+            </p>
+            <div class="btn-row">
+              <a href="/research" class="btn btn-primary">Read the research log &rarr;</a>
+              <a href="/mise" class="btn btn-secondary">Explore Mise &nearr;</a>
+              <button type="button" class="btn btn-ghost" data-open-briefing>Request a briefing</button>
+            </div>
+          </div>
+
+          <div class="hero-hud" id="heroHud" aria-hidden="true">
+            <div class="hero-canvas-stage">
+              <canvas id="heroCanvas" width="540" height="420"></canvas>
+            </div>
+            <div class="hero-hud-readout">
+              <span>KINEMATICS // <strong>60HZ</strong></span>
+              <span id="heroTelemetry">X:+042.8 Y:-019.4 Z:+108.1</span>
+              <span>PTP &lt;2MS</span>
+            </div>
           </div>
         </div>
 
@@ -1061,71 +1182,88 @@
     </section>
 
     <!-- =======================================================================
-         SCREEN 1: 01 / THE GAP
+         SCREEN 1: 01 / THE GAP (Live Divergence Signal Visualizer)
          ======================================================================= -->
     <section id="gap">
       <div class="container gap-grid">
-        <div class="gap-copy">
+        <div class="gap-copy" data-reveal>
           <div class="eyebrow">01 / The Gap</div>
-          <h2 class="h2">Real work is still unmeasured where it happens.</h2>
+          <h2 class="h2">Real work happens in the blindspot.</h2>
           <p class="lead">
-            Enterprise software tracks invoices, orders, and payroll. It has no visibility into
-            what hands actually did, what was wasted, or how an operator fixed a failure mid-shift.
-            We build systems from inside the operation to close that gap&mdash;and keep a human in charge
-            of every final call.
+            Enterprise software sees invoices and payroll&mdash;never what hands did, what failed mid-shift, or what was lost on the floor.
           </p>
         </div>
 
-        <div class="gap-ledger">
-          <div class="gap-row">
-            <div class="gap-sector">Kitchens</div>
-            <div class="gap-desc">Food prepped, sold, and wasted are three different numbers. Most systems only see one.</div>
-          </div>
-          <div class="gap-row">
-            <div class="gap-sector">Construction</div>
-            <div class="gap-desc">Contracted, claimed, accepted, and paid are four different states tracked as one.</div>
-          </div>
-          <div class="gap-row">
-            <div class="gap-sector">Mechanics</div>
-            <div class="gap-desc">A vehicle logs its own fault; almost none of it reaches the job log, estimate, or parts list.</div>
+        <div class="gap-viz-wrap" data-reveal>
+          <svg class="gap-signal-svg" id="gapSignalSvg" viewBox="0 0 520 128" fill="none" aria-label="Operational visibility gap diagram">
+            <text x="0" y="14" fill="#71717A" font-family="IBM Plex Mono" font-size="9.5" letter-spacing="1.2">VISIBILITY TRACE // <tspan id="gapSignalTitle" fill="#F4F4F5">01 KITCHENS</tspan></text>
+            <text x="520" y="14" fill="#F59E0B" font-family="IBM Plex Mono" font-size="9.5" text-anchor="end" id="gapDeltaVal">UNLOGGED VARIANCE: 22%</text>
+
+            <text x="0" y="42" fill="#A1A1AA" font-family="IBM Plex Mono" font-size="9" id="gapLabelA">PREPPED</text>
+            <rect x="112" y="34" width="388" height="8" rx="1" fill="rgba(255,255,255,0.06)"/>
+            <rect id="gapBarA" class="gap-signal-bar" x="112" y="34" width="388" height="8" rx="1" fill="#E4E4E7"/>
+
+            <text x="0" y="72" fill="#A1A1AA" font-family="IBM Plex Mono" font-size="9" id="gapLabelB">SYSTEM RECORD</text>
+            <rect x="112" y="64" width="388" height="8" rx="1" fill="rgba(255,255,255,0.06)"/>
+            <rect id="gapBarB" class="gap-signal-bar" x="112" y="64" width="302" height="8" rx="1" fill="#10B981"/>
+
+            <text x="0" y="102" fill="#F59E0B" font-family="IBM Plex Mono" font-size="9" id="gapLabelC">FLOOR BLINDSPOT</text>
+            <rect x="112" y="94" width="388" height="8" rx="1" fill="rgba(255,255,255,0.04)"/>
+            <rect id="gapBarC" class="gap-signal-bar" x="414" y="94" width="86" height="8" rx="1" fill="rgba(217,119,6,0.75)" stroke="#F59E0B" stroke-width="0.8"/>
+            <line x1="112" y1="118" x2="500" y2="118" stroke="rgba(255,255,255,0.12)" stroke-dasharray="2 4"/>
+          </svg>
+
+          <div class="gap-ledger" id="gapLedger">
+            <button type="button" class="gap-row active" data-gap="0">
+              <span class="gap-sector">Kitchens</span>
+              <span class="gap-metric">Prepped vs. sold vs. trim waste</span>
+              <span class="gap-delta">3-way split</span>
+            </button>
+            <button type="button" class="gap-row" data-gap="1">
+              <span class="gap-sector">Construction</span>
+              <span class="gap-metric">Contracted vs. claimed vs. accepted vs. paid</span>
+              <span class="gap-delta">4-state drift</span>
+            </button>
+            <button type="button" class="gap-row" data-gap="2">
+              <span class="gap-sector">Mechanics</span>
+              <span class="gap-metric">Vehicle fault codes vs. billing &amp; parts log</span>
+              <span class="gap-delta">Telemetry drop</span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =======================================================================
-         SCREEN 2: 02 / LIVE DEPLOYMENTS
+         SCREEN 2: 02 / LIVE DEPLOYMENTS (Open Split Hairline Console)
          ======================================================================= -->
     <section class="deployments" id="deployments">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div class="eyebrow">02 / Live Deployments</div>
-          <h2 class="h2">Earning the right to sit inside the operation.</h2>
+          <h2 class="h2">Earning the right to sit inside the work.</h2>
           <p class="lead">
-            Both our flagship product and custom field deployments run inside active physical businesses today,
-            solving concrete operational bottlenecks while grounding our architecture in real-world variance.
+            Production software and deterministic field pipelines active inside physical operations today.
           </p>
         </div>
 
-        <div class="bento-grid">
-          <!-- Card A: Product 01 — Mise -->
-          <article class="card">
+        <div class="deploy-stage" data-reveal>
+          <!-- Left: Product 01 — Mise -->
+          <article class="deploy-col">
             <div>
               <div class="card-top">
-                <span class="status-pill live"><span class="eyebrow-dot"></span> Live &middot; Product 01</span>
+                <span class="status-pill live"><span class="eyebrow-dot eyebrow-dot--pulse"></span> Live &middot; Product 01</span>
                 <span class="mono" style="font-size:11px; color:var(--text-muted);">KITCHENS</span>
               </div>
               <h3 class="h3" style="margin-top:16px;">Mise &mdash; Kitchen Back-Office System</h3>
-              <p class="muted" style="margin-top:8px;">
-                Every POS sale deducts exact grammage recipes from live stock. When inventory drops below threshold,
-                Mise drafts the purchase order and an operator approves it in one tap.
+              <p class="muted" style="margin-top:6px;">
+                POS sales deduct exact grammage recipes from live stock; operators commit drafted purchase orders in one tap.
               </p>
             </div>
 
-            <!-- Interactive Mise UI Frame (or auto-upgrades to /media/mise-ui.mp4 if present) -->
-            <div class="mise-frame">
+            <div class="mise-console">
               <div class="mise-bar">
-                <span>MISE // DAILY CYCLE &middot; 04:00 AUDIT</span>
+                <span>MISE // 04:00 AUDIT TRACE</span>
                 <span id="miseGateBadge" style="color:#F59E0B;">AWAITING SIGN-OFF</span>
               </div>
               <div class="mise-video-wrap" id="miseVideoWrap">
@@ -1134,28 +1272,38 @@
                   <source src="/media/mise-ui.mp4" type="video/mp4" />
                 </video>
               </div>
-              <div class="mise-sim" id="miseSim">
-                <div class="mise-metrics">
-                  <div class="metric-box">
-                    <div class="metric-k">BOM Deductions</div>
-                    <div class="metric-v">418 items</div>
-                  </div>
-                  <div class="metric-box">
-                    <div class="metric-k">Variance Flagged</div>
-                    <div class="metric-v">-2.4% milk</div>
-                  </div>
-                  <div class="metric-box">
-                    <div class="metric-k">Draft Orders</div>
-                    <div class="metric-v" id="miseOrderCount">1 pending</div>
-                  </div>
+              <!-- Animated Burn Curve & Stock Threshold Visualizer -->
+              <svg class="mise-curve-svg" viewBox="0 0 460 72" fill="none" aria-label="Live stock burn rate toward reorder threshold">
+                <line x1="0" y1="54" x2="460" y2="54" stroke="rgba(217,119,6,0.45)" stroke-dasharray="3 4"/>
+                <text x="460" y="49" fill="#F59E0B" font-family="IBM Plex Mono" font-size="8.5" text-anchor="end">REORDER THRESHOLD</text>
+                <path d="M0 14 L82 14 L82 24 L176 24 L176 35 L268 35 L268 47 L344 47 L344 59 L460 59" stroke="#10B981" stroke-width="1.6"/>
+                <path d="M0 14 L82 14 L82 24 L176 24 L176 35 L268 35 L268 47 L344 47 L344 59 L460 59" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" class="curve-dash"/>
+                <circle cx="344" cy="59" r="3.5" fill="#F59E0B"/>
+                <circle cx="344" cy="59" r="7" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1">
+                  <animate attributeName="r" values="4;10;4" dur="2.4s" repeatCount="indefinite"/>
+                  <animate attributeName="opacity" values="0.9;0;0.9" dur="2.4s" repeatCount="indefinite"/>
+                </circle>
+              </svg>
+              <div class="mise-metrics">
+                <div class="metric-cell">
+                  <div class="metric-k">BOM Deductions</div>
+                  <div class="metric-v">418 items</div>
                 </div>
-                <div class="mise-po">
-                  <div class="po-info">
-                    <strong>PO-1042 &middot; Whole Milk 3.25% &times; 18 cases</strong>
-                    <span>Source: POS sales &times; BOM &minus; physical count</span>
-                  </div>
-                  <button type="button" class="btn-approve" id="approvePoBtn">Approve 1-Tap</button>
+                <div class="metric-cell">
+                  <div class="metric-k">Variance Flagged</div>
+                  <div class="metric-v">-2.4% milk</div>
                 </div>
+                <div class="metric-cell">
+                  <div class="metric-k">Draft Orders</div>
+                  <div class="metric-v" id="miseOrderCount">1 pending</div>
+                </div>
+              </div>
+              <div class="mise-po">
+                <div class="po-info">
+                  <strong>PO-1042 &middot; Whole Milk 3.25% &times; 18 cases</strong>
+                  <span>POS sales &times; BOM &minus; physical count</span>
+                </div>
+                <button type="button" class="btn-approve" id="approvePoBtn">Approve 1-Tap</button>
               </div>
             </div>
 
@@ -1165,42 +1313,43 @@
             </div>
           </article>
 
-          <!-- Card B: Custom Field Deployments -->
-          <article class="card">
+          <!-- Right: Custom Field Deployments -->
+          <article class="deploy-col">
             <div>
               <div class="card-top">
-                <span class="status-pill live"><span class="eyebrow-dot"></span> Active &middot; Field Systems</span>
+                <span class="status-pill live"><span class="eyebrow-dot eyebrow-dot--pulse"></span> Active &middot; Field Systems</span>
                 <span class="mono" style="font-size:11px; color:var(--text-muted);">MULTI-SECTOR</span>
               </div>
               <h3 class="h3" style="margin-top:16px;">Modular Field Deployments</h3>
-              <p class="muted" style="margin-top:8px;">
-                We deploy tailored operational systems directly into physical businesses using repeatable,
-                deterministic infrastructure primitives&mdash;never silent AI guesswork.
+              <p class="muted" style="margin-top:6px;">
+                Deterministic infrastructure primitives deployed directly into multi-sector field workflows.
               </p>
             </div>
 
             <div class="flow-diagram">
-              <svg class="flow-svg" viewBox="0 0 420 76" fill="none" aria-label="Operational data flow diagram">
-                <line x1="88" y1="38" x2="112" y2="38" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
-                <line x1="194" y1="38" x2="218" y2="38" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
-                <line x1="300" y1="38" x2="324" y2="38" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+              <svg class="flow-svg" id="flowSvg" viewBox="0 0 420 76" fill="none" aria-label="Operational data flow diagram">
+                <line x1="88" y1="38" x2="324" y2="38" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+                <line x1="88" y1="38" x2="324" y2="38" stroke="#10B981" stroke-width="1.3" class="flow-bus"/>
+                <circle r="3" cy="38" fill="#FFFFFF">
+                  <animate attributeName="cx" values="88;324" dur="2.6s" repeatCount="indefinite"/>
+                </circle>
                 <g id="node0">
-                  <rect x="4" y="16" width="84" height="44" rx="2" fill="#101318" stroke="#F4F4F5" stroke-width="1.4"/>
+                  <rect x="4" y="16" width="84" height="44" rx="2" fill="#0C0E12" stroke="#F4F4F5" stroke-width="1.4"/>
                   <text x="46" y="36" fill="#FFFFFF" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">FIELD INPUT</text>
                   <text x="46" y="49" fill="#71717A" font-family="IBM Plex Mono" font-size="8" text-anchor="middle">POS / COUNTS</text>
                 </g>
                 <g id="node1">
-                  <rect x="112" y="16" width="82" height="44" rx="2" fill="#101318" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+                  <rect x="112" y="16" width="82" height="44" rx="2" fill="#0C0E12" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
                   <text x="153" y="36" fill="#A1A1AA" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">LEDGER</text>
                   <text x="153" y="49" fill="#71717A" font-family="IBM Plex Mono" font-size="8" text-anchor="middle">BOM MATH</text>
                 </g>
                 <g id="node2">
-                  <rect x="218" y="16" width="82" height="44" rx="2" fill="#101318" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+                  <rect x="218" y="16" width="82" height="44" rx="2" fill="#0C0E12" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
                   <text x="259" y="36" fill="#A1A1AA" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">GATE</text>
                   <text x="259" y="49" fill="#71717A" font-family="IBM Plex Mono" font-size="8" text-anchor="middle">1-TAP HUMAN</text>
                 </g>
                 <g id="node3">
-                  <rect x="324" y="16" width="92" height="44" rx="2" fill="#101318" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+                  <rect x="324" y="16" width="92" height="44" rx="2" fill="#0C0E12" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
                   <text x="370" y="36" fill="#A1A1AA" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">AUDIT LOG</text>
                   <text x="370" y="49" fill="#71717A" font-family="IBM Plex Mono" font-size="8" text-anchor="middle">VERIFIED</text>
                 </g>
@@ -1240,113 +1389,122 @@
          ======================================================================= -->
     <section class="architecture" id="architecture">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div class="eyebrow">03 / The Staircase</div>
           <h2 class="h2">Each step funds the next, and feeds it.</h2>
           <p class="lead">
-            We do not start with a robot looking for a job. We start inside real work,
-            structure how it happens, and only then give that intelligence a body.
+            Start inside real operations, structure the work, then embody it.
           </p>
         </div>
 
-        <!-- 5-Step Staircase -->
-        <div class="staircase-track" id="staircaseTrack">
-          <button type="button" class="step-card active" data-step="0">
-            <div class="step-head"><span class="step-num">01</span><span class="step-stage live">Active</span></div>
-            <div class="step-title">Deploy the software</div>
-            <div class="step-desc">Mise and modular field systems running live jobs, earning trust and ground-truth records.</div>
-          </button>
-          <button type="button" class="step-card" data-step="1">
-            <div class="step-head"><span class="step-num">02</span><span class="step-stage">R&amp;D</span></div>
-            <div class="step-title">Capture inside work</div>
-            <div class="step-desc">One trade-agnostic sensor kit (wearable vision, hand kinematics, room state) tied to outcomes.</div>
-          </button>
-          <button type="button" class="step-card" data-step="2">
-            <div class="step-head"><span class="step-num">03</span><span class="step-stage">Research</span></div>
-            <div class="step-title">Unify the format</div>
-            <div class="step-desc">Standardizing Physical Work Episodes across trades and benchmarking against clean lab corpora.</div>
-          </button>
-          <button type="button" class="step-card" data-step="3">
-            <div class="step-head"><span class="step-num">04</span><span class="step-stage amber">Horizon</span></div>
-            <div class="step-title">Train one brain</div>
-            <div class="step-desc">Cross-trade physical skills&mdash;grasping, sequencing, error recovery&mdash;tested in live operations.</div>
-          </button>
-          <button type="button" class="step-card" data-step="4">
-            <div class="step-head"><span class="step-num">05</span><span class="step-stage amber">Horizon</span></div>
-            <div class="step-title">Give it a body</div>
-            <div class="step-desc">Partner with mechatronics leaders first, deploying general systems into the trades we already serve.</div>
-          </button>
+        <!-- 5-Step Connected Kinetic Staircase -->
+        <div class="staircase-rail-wrap" data-reveal>
+          <div class="staircase-beam" aria-hidden="true">
+            <div class="staircase-beam-fill" id="staircaseBeam"></div>
+          </div>
+          <div class="staircase-track" id="staircaseTrack">
+            <button type="button" class="step-card active" data-step="0">
+              <div class="step-head"><span class="step-num">01</span><span class="step-stage live">Active</span></div>
+              <div class="step-title">Deploy software</div>
+              <div class="step-desc">Mise &amp; field ledgers running live jobs.</div>
+            </button>
+            <button type="button" class="step-card" data-step="1">
+              <div class="step-head"><span class="step-num">02</span><span class="step-stage">R&amp;D</span></div>
+              <div class="step-title">Capture work</div>
+              <div class="step-desc">Wearable optics, hand kinematics, room state.</div>
+            </button>
+            <button type="button" class="step-card" data-step="2">
+              <div class="step-head"><span class="step-num">03</span><span class="step-stage">Research</span></div>
+              <div class="step-title">Unify format</div>
+              <div class="step-desc">Physical Work Episodes across live trades.</div>
+            </button>
+            <button type="button" class="step-card" data-step="3">
+              <div class="step-head"><span class="step-num">04</span><span class="step-stage amber">Horizon</span></div>
+              <div class="step-title">Train one brain</div>
+              <div class="step-desc">Grasping, sequencing &amp; error recovery.</div>
+            </button>
+            <button type="button" class="step-card" data-step="4">
+              <div class="step-head"><span class="step-num">05</span><span class="step-stage amber">Horizon</span></div>
+              <div class="step-title">Give it a body</div>
+              <div class="step-desc">Deploy via mechatronics partners in served trades.</div>
+            </button>
+          </div>
         </div>
 
-        <!-- Universal Capture Kit Interactive Schematic -->
-        <div class="tech-panel">
+        <!-- Universal Capture Kit Animated CAD Schematic -->
+        <div class="tech-band" data-reveal>
           <div class="panel-header">
-            <span class="panel-title">Step 02 Direction // Universal Capture Kit (One Case, Every Trade)</span>
-            <span class="panel-sub">SELECT MODULE TO INSPECT</span>
+            <span class="panel-title">Step 02 Direction // Universal Capture Kit</span>
+            <span class="panel-sub">SELECT HARDWARE NODE</span>
           </div>
           <div class="kit-grid">
             <div class="kit-visual">
               <svg class="kit-svg" viewBox="0 0 640 310" fill="none" aria-label="Universal Capture Kit Pelican flat-lay schematic">
-                <!-- Pelican Case Outer Shell -->
-                <rect x="10" y="10" width="620" height="290" rx="8" fill="#090B0E" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-                <rect x="24" y="24" width="592" height="262" rx="4" fill="#0D1015" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
-                <!-- Latches -->
-                <rect x="110" y="5" width="46" height="8" rx="1" fill="#181C24" stroke="rgba(255,255,255,0.25)"/>
-                <rect x="484" y="5" width="46" height="8" rx="1" fill="#181C24" stroke="rgba(255,255,255,0.25)"/>
+                <rect x="10" y="10" width="620" height="290" rx="6" fill="#080A0D" stroke="rgba(255,255,255,0.2)"/>
+                <rect x="24" y="24" width="592" height="262" rx="2" fill="none" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
+                <!-- Animated PTP Sync Bus Connecting Kit Nodes -->
+                <path d="M130 94 H510 M320 94 V214 M130 214 H510" stroke="rgba(16,185,129,0.28)" stroke-width="1" class="kit-sync-wave"/>
 
                 <!-- Module 0: Wearable Vision -->
                 <g class="kit-mod active" data-kit="0">
-                  <rect class="mod-outline" x="42" y="42" width="176" height="104" rx="3" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.24)"/>
+                  <rect class="mod-outline" x="42" y="42" width="176" height="104" rx="2" fill="#0B0D11" stroke="rgba(255,255,255,0.2)"/>
                   <path d="M74 96C74 84 86 78 106 78H154C174 78 186 84 186 96C186 106 176 112 162 112H144L130 100L116 112H98C84 112 74 106 74 96Z" stroke="#E4E4E7" stroke-width="1.3"/>
-                  <circle cx="176" cy="88" r="4" fill="#10B981"/>
+                  <circle cx="176" cy="88" r="3.5" fill="#10B981">
+                    <animate attributeName="opacity" values="1;0.25;1" dur="1.6s" repeatCount="indefinite"/>
+                  </circle>
+                  <circle cx="130" cy="95" r="24" class="kit-reticle kit-spin" stroke="rgba(16,185,129,0.55)" stroke-width="0.9" stroke-dasharray="4 4"/>
                   <text x="54" y="62" fill="#A1A1AA" font-family="IBM Plex Mono" font-size="9">01 / WEARABLE VISION</text>
                 </g>
 
                 <!-- Module 1: Sensor Gloves -->
                 <g class="kit-mod" data-kit="1">
-                  <rect class="mod-outline" x="232" y="42" width="176" height="104" rx="3" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.24)"/>
+                  <rect class="mod-outline" x="232" y="42" width="176" height="104" rx="2" fill="#0B0D11" stroke="rgba(255,255,255,0.2)"/>
                   <path d="M294 126V92M306 126V82M318 126V78M330 126V84M342 126V98" stroke="#E4E4E7" stroke-width="1.4" stroke-linecap="round"/>
                   <rect x="290" y="106" width="56" height="24" rx="4" stroke="#E4E4E7" stroke-width="1.2"/>
+                  <circle cx="320" cy="96" r="26" class="kit-reticle kit-spin" stroke="rgba(16,185,129,0.55)" stroke-width="0.9" stroke-dasharray="4 4"/>
                   <text x="244" y="62" fill="#A1A1AA" font-family="IBM Plex Mono" font-size="9">02 / SENSOR GLOVES</text>
                 </g>
 
                 <!-- Module 2: Field Recorder -->
                 <g class="kit-mod" data-kit="2">
-                  <rect class="mod-outline" x="422" y="42" width="176" height="104" rx="3" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.24)"/>
+                  <rect class="mod-outline" x="422" y="42" width="176" height="104" rx="2" fill="#0B0D11" stroke="rgba(255,255,255,0.2)"/>
                   <rect x="444" y="76" width="132" height="52" rx="2" stroke="#E4E4E7" stroke-width="1.2"/>
-                  <path d="M454 104L470 104L478 90L488 116L498 96L508 104L566 104" stroke="#10B981" stroke-width="1.3"/>
+                  <path d="M454 104L470 104L478 90L488 116L498 96L508 104L566 104" stroke="#10B981" stroke-width="1.3" class="curve-dash"/>
+                  <circle cx="510" cy="102" r="26" class="kit-reticle kit-spin" stroke="rgba(16,185,129,0.55)" stroke-width="0.9" stroke-dasharray="4 4"/>
                   <text x="434" y="62" fill="#A1A1AA" font-family="IBM Plex Mono" font-size="9">03 / FIELD RECORDER</text>
                 </g>
 
                 <!-- Module 3: Sensor Shirt -->
                 <g class="kit-mod" data-kit="3">
-                  <rect class="mod-outline" x="42" y="160" width="176" height="108" rx="3" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.24)"/>
+                  <rect class="mod-outline" x="42" y="160" width="176" height="108" rx="2" fill="#0B0D11" stroke="rgba(255,255,255,0.2)"/>
                   <path d="M100 194L118 188H142L160 194L170 212L154 218V252H106V218L90 212L100 194Z" stroke="#E4E4E7" stroke-width="1.2"/>
-                  <line x1="118" y1="208" x2="142" y2="208" stroke="#A1A1AA" stroke-dasharray="2 2"/>
+                  <line x1="118" y1="208" x2="142" y2="208" stroke="#10B981" stroke-dasharray="2 2"/>
+                  <circle cx="130" cy="218" r="26" class="kit-reticle kit-spin" stroke="rgba(16,185,129,0.55)" stroke-width="0.9" stroke-dasharray="4 4"/>
                   <text x="54" y="180" fill="#A1A1AA" font-family="IBM Plex Mono" font-size="9">04 / TORSO IMU SHIRT</text>
                 </g>
 
                 <!-- Module 4: Overhead & Room Cams -->
                 <g class="kit-mod" data-kit="4">
-                  <rect class="mod-outline" x="232" y="160" width="176" height="108" rx="3" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.24)"/>
+                  <rect class="mod-outline" x="232" y="160" width="176" height="108" rx="2" fill="#0B0D11" stroke="rgba(255,255,255,0.2)"/>
                   <circle cx="294" cy="220" r="18" stroke="#E4E4E7" stroke-width="1.2"/>
-                  <circle cx="294" cy="220" r="6" stroke="#A1A1AA" stroke-width="1.2"/>
+                  <circle cx="294" cy="220" r="6" stroke="#10B981" stroke-width="1.2"/>
                   <circle cx="348" cy="220" r="18" stroke="#E4E4E7" stroke-width="1.2"/>
-                  <circle cx="348" cy="220" r="6" stroke="#A1A1AA" stroke-width="1.2"/>
+                  <circle cx="348" cy="220" r="6" stroke="#10B981" stroke-width="1.2"/>
+                  <circle cx="321" cy="220" r="30" class="kit-reticle kit-spin" stroke="rgba(16,185,129,0.55)" stroke-width="0.9" stroke-dasharray="4 4"/>
                   <text x="244" y="180" fill="#A1A1AA" font-family="IBM Plex Mono" font-size="9">05 / ROOM + OVERHEAD</text>
                 </g>
 
                 <!-- Module 5: Business Record Link -->
                 <g class="kit-mod" data-kit="5">
-                  <rect class="mod-outline" x="422" y="160" width="176" height="108" rx="3" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.24)"/>
+                  <rect class="mod-outline" x="422" y="160" width="176" height="108" rx="2" fill="#0B0D11" stroke="rgba(255,255,255,0.2)"/>
                   <rect x="448" y="196" width="124" height="52" rx="2" stroke="#D97706" stroke-width="1.2"/>
                   <text x="510" y="218" fill="#F4F4F5" font-family="IBM Plex Mono" font-size="9.5" text-anchor="middle">POS / LEDGER</text>
                   <text x="510" y="234" fill="#D97706" font-family="IBM Plex Mono" font-size="8.5" text-anchor="middle">PTP SYNC BRIDGE</text>
+                  <circle cx="510" cy="222" r="28" class="kit-reticle kit-spin" stroke="rgba(217,119,6,0.75)" stroke-width="0.9" stroke-dasharray="4 4"/>
                   <text x="434" y="180" fill="#A1A1AA" font-family="IBM Plex Mono" font-size="9">06 / BUSINESS RECORD</text>
                 </g>
               </svg>
 
-              <!-- Tappable Pills for Mobile & Quick Inspection -->
               <div class="kit-pills" id="kitPills">
                 <button type="button" class="kit-pill active" data-kit="0">01 Vision</button>
                 <button type="button" class="kit-pill" data-kit="1">02 Gloves</button>
@@ -1362,27 +1520,26 @@
                 <div class="kit-spec-k" id="kitSpecCode">MODULE 01 // EGOCENTRIC OPTICS</div>
                 <div class="kit-spec-title" id="kitSpecTitle">Mask / Safety-Glasses Camera</div>
                 <p class="kit-spec-body" id="kitSpecBody">
-                  Captures first-person sightline, head orientation, and operator voice callouts.
-                  Mounts directly into equipment workers already wear (kitchen mask or trade safety glasses) so zero new habits are required.
+                  First-person sightline, head orientation, and voice callouts mounted inside standard safety gear.
                 </p>
                 <div class="kit-kv-list" id="kitKvList"></div>
               </div>
               <div class="kit-footnote">
-                Hardware concept direction (R&amp;D). Final sensor package is governed by field trial validation.
+                Hardware concept direction (R&amp;D) &middot; Governed by live field validation.
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Interactive Physical Work Episode Inspector -->
-        <div class="tech-panel">
+        <!-- Interactive Physical Work Episode Inspector (Retina Oscilloscope) -->
+        <div class="tech-band" data-reveal>
           <div class="panel-header">
             <div>
               <span class="panel-title">Schema Spec // Physical Work Episode (PWE v0.1)</span>
-              <span class="panel-sub" style="margin-left:10px;">10.0s REFERENCE TRACE</span>
+              <span class="panel-sub" style="margin-left:10px;">10.0s TELEMETRY TRACE</span>
             </div>
             <div class="pwe-controls">
-              <button type="button" class="seg-btn active" id="pwePlayBtn">Play</button>
+              <button type="button" class="seg-btn" id="pwePlayBtn">Play</button>
               <button type="button" class="seg-btn active" id="viewVisualBtn">Telemetry</button>
               <button type="button" class="seg-btn" id="viewJsonBtn">Raw JSON</button>
             </div>
@@ -1405,12 +1562,12 @@
               </div>
 
               <div class="pwe-canvas-wrap">
-                <canvas id="pweCanvas" width="960" height="148"></canvas>
+                <canvas id="pweCanvas" width="960" height="168"></canvas>
               </div>
 
               <div class="pwe-layers">
                 <div class="pwe-layer">
-                  <div class="pwe-layer-k">01 / Operational Trigger</div>
+                  <div class="pwe-layer-k">01 / Trigger</div>
                   <div class="pwe-layer-v" id="pweTrigger">POS #4082 &middot; Ticket Open</div>
                   <div class="pwe-layer-sub" id="pweTriggerSub">Station: Hot Line A</div>
                 </div>
@@ -1439,44 +1596,57 @@
     </section>
 
     <!-- =======================================================================
-         SCREEN 4: 04 / METHOD + RESEARCH GATE + LEADERSHIP
+         SCREEN 4: 04 / METHOD + RESEARCH GATE + FOUNDER (GANGA SINGH ONLY)
          ======================================================================= -->
     <section class="method-section" id="method">
       <div class="container">
-        <div class="eyebrow">04 / Method</div>
-        <h2 class="h2">Built from inside real work.</h2>
+        <div class="eyebrow" data-reveal>04 / Method</div>
+        <h2 class="h2" data-reveal>Built from inside real work.</h2>
 
-        <div class="principles-grid">
+        <div class="principles-grid" data-reveal>
           <div>
+            <svg class="principle-glyph" viewBox="0 0 44 28" fill="none" aria-hidden="true">
+              <line x1="2" y1="22" x2="42" y2="22" stroke="rgba(255,255,255,0.2)"/>
+              <path d="M2 18 L10 18 L14 8 L20 20 L26 10 L32 16 L42 16" stroke="#10B981" stroke-width="1.5" class="curve-dash"/>
+            </svg>
             <div class="principle-num">01 / EVIDENCE</div>
-            <h3 class="h3">Measure before we claim.</h3>
+            <h3 class="h3">Measure first.</h3>
             <p class="principle-body">
-              Nothing ships on this site or inside operational software without deterministic arithmetic and field evidence underneath it.
+              Deterministic arithmetic and live floor evidence under every claim and shipment.
             </p>
           </div>
           <div>
+            <svg class="principle-glyph" viewBox="0 0 44 28" fill="none" aria-hidden="true">
+              <circle cx="14" cy="14" r="10" stroke="rgba(255,255,255,0.25)" stroke-dasharray="3 3" class="kit-spin"/>
+              <circle cx="14" cy="14" r="4" stroke="#F4F4F5" stroke-width="1.4"/>
+              <circle cx="14" cy="14" r="1.5" fill="#10B981"/>
+            </svg>
             <div class="principle-num">02 / PROXIMITY</div>
-            <h3 class="h3">Inside, not outside.</h3>
+            <h3 class="h3">Inside the membrane.</h3>
             <p class="principle-body">
-              A physical business is a living cell, not a rock to watch from the curb. Software has to operate inside the membrane to learn the work.
+              Software has to run inside active operations to learn what actually shifts.
             </p>
           </div>
           <div>
+            <svg class="principle-glyph" viewBox="0 0 44 28" fill="none" aria-hidden="true">
+              <rect x="2" y="8" width="26" height="12" rx="6" stroke="rgba(255,255,255,0.35)" stroke-width="1.3"/>
+              <circle cx="22" cy="14" r="4" fill="#F59E0B"/>
+              <path d="M32 14 H42" stroke="rgba(255,255,255,0.35)"/>
+            </svg>
             <div class="principle-num">03 / COMMAND</div>
-            <h3 class="h3">The human stays in charge.</h3>
+            <h3 class="h3">Human in charge.</h3>
             <p class="principle-body">
-              Our systems observe, calculate, and propose. An operator explicitly approves before anything is ordered, accepted, or paid.
+              Systems calculate and draft; a human approves every order, adjustment, or payment.
             </p>
           </div>
         </div>
 
-        <div class="research-gate">
+        <div class="research-gate" data-reveal>
           <div>
-            <div class="eyebrow" style="margin-bottom:12px;">Research Log // Working Specifications</div>
-            <h3 class="h2" style="font-size:clamp(1.45rem, 2.4vw, 2rem);">Lab data teaches clean examples. Real jobs teach the work.</h3>
+            <div class="eyebrow" style="margin-bottom:10px;">Research Log // Working Specifications</div>
+            <h3 class="h2" style="font-size:clamp(1.4rem, 2.3vw, 1.9rem);">Lab data teaches clean examples. Real jobs teach the work.</h3>
             <p class="lead">
-              Read our working engineering notes on commercial variance, deterministic approval gates,
-              the Physical Work Episode format, and commercial dataset licensing boundaries.
+              Technical notes on Physical Work Episodes, commercial variance, and approval gates.
             </p>
           </div>
           <div>
@@ -1484,37 +1654,21 @@
           </div>
         </div>
 
-        <!-- Leadership (Programme Verification) -->
-        <div class="leadership-block" id="leadership">
-          <div class="eyebrow">Leadership</div>
-          <h3 class="h2" style="font-size:clamp(1.45rem, 2.4vw, 2rem);">A small company, led by the people who run it.</h3>
-          <div class="leadership-grid" aria-label="Company leadership">
-            <article class="leader-card">
-              <div>
-                <div class="leader-role">Founder</div>
-                <div class="leader-name">Ganga Singh</div>
-                <p class="leader-bio">Founded Antigravity Analytics and runs it day to day, as the company&rsquo;s founder and only executive.</p>
-              </div>
-              <a href="https://www.linkedin.com/in/g-singh-01" target="_blank" rel="noopener noreferrer" class="leader-link">LinkedIn &nearr;</a>
-            </article>
-            <article class="leader-card">
-              <div>
-                <div class="leader-role">Director</div>
-                <div class="leader-name">Gurbachan Singh Grover</div>
-                <p class="leader-bio">Director of Antigravity Analytics Private Limited.</p>
-              </div>
-            </article>
-            <article class="leader-card">
-              <div>
-                <div class="leader-role">Director</div>
-                <div class="leader-name">Gurpreet Singh</div>
-                <p class="leader-bio">Director of Antigravity Analytics Private Limited.</p>
-              </div>
-            </article>
+        <!-- Founder Only (Ganga Singh) -->
+        <div class="leadership-block" id="leadership" data-reveal>
+          <div>
+            <div class="founder-eyebrow">Founder &amp; Executive</div>
+            <div class="founder-name">Ganga Singh</div>
+            <p class="founder-bio">
+              Founded Antigravity Analytics and leads operations, architecture, and field deployments day to day.
+            </p>
           </div>
-          <p class="leadership-note">
-            Antigravity Analytics Private Limited is incorporated in India and recognised by DPIIT as a startup. It operates from Ontario, Canada.
-          </p>
+          <div class="founder-meta">
+            <a href="https://www.linkedin.com/in/g-singh-01" target="_blank" rel="noopener noreferrer" class="leader-link">LinkedIn &nearr;</a>
+            <p class="leadership-note">
+              Antigravity Analytics Private Limited &middot; DPIIT Authorised Startup (India) &middot; Operating from Ontario, Canada.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -1686,13 +1840,14 @@
     </section>
 
     <!-- =======================================================================
-         SCREEN 5: 05 / THE HORIZON (Mars Punchline)
+         SCREEN 5: 05 / THE HORIZON (Mars Orbital Trajectory Canvas)
          ======================================================================= -->
     <section class="horizon" id="horizon">
       <div class="mars-arc-wrap" aria-hidden="true">
         <div class="mars-arc-glow"></div>
       </div>
-      <div class="container horizon-inner">
+      <canvas id="horizonCanvas" aria-hidden="true"></canvas>
+      <div class="container horizon-inner" data-reveal>
         <div class="eyebrow" style="color:#F59E0B;">05 / The Horizon</div>
         <blockquote class="mars-quote">
           &ldquo;When robots land on Mars, someone has to teach them to cook. We&rsquo;re writing the cookbook.&rdquo;
@@ -1793,7 +1948,7 @@
       <div class="footer-col">
         <div class="footer-col-title">Company</div>
         <a href="/partner">Partner</a>
-        <a href="#leadership">Leadership</a>
+        <a href="#leadership">Founder</a>
         <a href="#recognition">Recognitions</a>
         <button type="button" data-open-briefing>Contact</button>
         <a href="/privacy">Privacy</a>
@@ -1911,6 +2066,24 @@
       const HUBSPOT_FORM_ID = '';
       const FALLBACK_EMAIL = 'hello@antigrav.si';
 
+      /* 0. Progressive Motion Reveals */
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+      if (!reduceMotion && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('motion-ok');
+        const revObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              revObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+        document.querySelectorAll('[data-reveal]').forEach((el) => revObs.observe(el));
+      } else {
+        document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-revealed'));
+      }
+
       /* 1. Mobile Navigation */
       const navToggle = document.getElementById('navToggle');
       const navLinks = document.getElementById('navLinks');
@@ -1953,9 +2126,8 @@
 
       /* 3. Motion-Safe & Save-Data-Safe Hero Video Activation */
       const heroVideo = document.getElementById('heroVideo');
+      const heroHud = document.getElementById('heroHud');
       const heroToggle = document.getElementById('heroVideoToggle');
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const saveData = Boolean(navigator.connection && navigator.connection.saveData);
 
       if (heroVideo) {
         if (reduceMotion || saveData) {
@@ -1964,6 +2136,7 @@
         } else {
           heroVideo.addEventListener('canplay', () => {
             heroVideo.classList.add('is-ready');
+            if (heroHud) heroHud.classList.add('has-video');
             if (heroToggle) heroToggle.classList.add('visible');
           }, { once: true });
         }
@@ -1977,6 +2150,218 @@
               heroToggle.textContent = 'Play footage';
             }
           });
+        }
+      }
+
+      /* 3b. Hero 3D Kinematic Hand & Sensor Mesh Canvas */
+      const heroCanvas = document.getElementById('heroCanvas');
+      const heroTelemetry = document.getElementById('heroTelemetry');
+      if (heroCanvas) {
+        const hCtx = heroCanvas.getContext('2d');
+        const BASE_JOINTS = [
+          [0, 1.35, 0],
+          [-0.48, 0.92, 0.14], [-0.82, 0.52, 0.25], [-1.05, 0.12, 0.34], [-1.18, -0.22, 0.42],
+          [-0.36, 0.26, 0.05], [-0.42, -0.34, 0.06], [-0.45, -0.82, 0.12], [-0.44, -1.20, 0.18],
+          [-0.08, 0.20, 0.00], [-0.09, -0.44, 0.02], [-0.09, -0.96, 0.08], [-0.08, -1.36, 0.14],
+          [0.20, 0.26, -0.03], [0.24, -0.34, -0.01], [0.27, -0.82, 0.05], [0.28, -1.20, 0.12],
+          [0.46, 0.38, -0.07], [0.54, -0.14, -0.04], [0.59, -0.52, 0.02], [0.62, -0.84, 0.09]
+        ];
+        const BONES = [
+          [0,1],[1,2],[2,3],[3,4],
+          [0,5],[5,6],[6,7],[7,8],
+          [0,9],[9,10],[10,11],[11,12],
+          [0,13],[13,14],[14,15],[15,16],
+          [0,17],[17,18],[18,19],[19,20],
+          [1,5],[5,9],[9,13],[13,17],[0,17]
+        ];
+        let mx = 0, my = 0, tx = 0, ty = 0;
+        let heroVisible = true, heroRaf = null, phase = 0, lastHudTick = 0;
+
+        window.addEventListener('mousemove', (e) => {
+          mx = ((e.clientX / window.innerWidth) - 0.5) * 0.55;
+          my = ((e.clientY / window.innerHeight) - 0.5) * 0.38;
+        }, { passive: true });
+
+        function sizeHeroCanvas() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const rect = heroCanvas.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            heroCanvas.width = Math.round(rect.width * dpr);
+            heroCanvas.height = Math.round(rect.height * dpr);
+          }
+        }
+        sizeHeroCanvas();
+        window.addEventListener('resize', sizeHeroCanvas);
+
+        function drawHeroFrame(t) {
+          const w = heroCanvas.width;
+          const h = heroCanvas.height;
+          if (!w || !h || !hCtx) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          hCtx.clearRect(0, 0, w, h);
+
+          tx += (mx - tx) * 0.08;
+          ty += (my - ty) * 0.08;
+
+          const cx = w * 0.5;
+          const cy = h * 0.5;
+          const scale = Math.min(w, h) * 0.255;
+          const yaw = Math.sin(t * 0.42) * 0.52 + tx;
+          const pitch = -0.22 + Math.cos(t * 0.31) * 0.14 + ty;
+          const curl = (Math.sin(t * 1.15) * 0.5 + 0.5) * 0.52;
+
+          // Subtle radar range rings
+          hCtx.strokeStyle = 'rgba(255,255,255,0.06)';
+          hCtx.lineWidth = 1 * dpr;
+          [0.95, 1.38].forEach((rMul) => {
+            hCtx.beginPath();
+            hCtx.arc(cx, cy, scale * rMul, 0, Math.PI * 2);
+            hCtx.stroke();
+          });
+
+          // Isometric base horizon ring
+          hCtx.save();
+          hCtx.translate(cx, cy + scale * 1.02);
+          hCtx.scale(1, 0.28);
+          hCtx.strokeStyle = 'rgba(16,185,129,0.22)';
+          hCtx.beginPath();
+          hCtx.arc(0, 0, scale * 1.32, 0, Math.PI * 2);
+          hCtx.stroke();
+          hCtx.restore();
+
+          // Articulated hand 3D projection
+          const cyaw = Math.cos(yaw), syaw = Math.sin(yaw);
+          const cp = Math.cos(pitch), sp = Math.sin(pitch);
+          const proj = BASE_JOINTS.map(([bx, by, bz], i) => {
+            let x = bx, y = by, z = bz;
+            if (i > 0) {
+              const chain = i <= 4 ? (i - 1) : ((i - 1) % 4);
+              const flex = curl * (chain * 0.24);
+              z += Math.sin(flex) * 0.55;
+              y += (1 - Math.cos(flex)) * 0.42;
+            }
+            const x1 = x * cyaw - z * syaw;
+            const z1 = x * syaw + z * cyaw;
+            const y2 = y * cp - z1 * sp;
+            const z2 = y * sp + z1 * cp;
+            const persp = 4.2 / (4.2 - z2 * 0.65);
+            return [cx + x1 * scale * persp, cy + y2 * scale * persp, z2];
+          });
+
+          // Bones
+          hCtx.lineCap = 'round';
+          BONES.forEach(([a, b]) => {
+            const pa = proj[a], pb = proj[b];
+            const depthAlpha = Math.max(0.18, Math.min(0.88, 0.55 + ((pa[2] + pb[2]) * 0.14)));
+            hCtx.strokeStyle = `rgba(244,244,245,${depthAlpha.toFixed(2)})`;
+            hCtx.lineWidth = 1.45 * dpr;
+            hCtx.beginPath();
+            hCtx.moveTo(pa[0], pa[1]);
+            hCtx.lineTo(pb[0], pb[1]);
+            hCtx.stroke();
+          });
+
+          // Joints & fingertip contact reticles
+          const tips = [4, 8, 12, 16, 20];
+          proj.forEach(([px, py, pz], idx) => {
+            const isTip = tips.includes(idx);
+            hCtx.fillStyle = isTip ? '#10B981' : (idx === 0 ? '#F59E0B' : '#FFFFFF');
+            hCtx.beginPath();
+            hCtx.arc(px, py, (isTip ? 3.3 : 2.1) * dpr, 0, Math.PI * 2);
+            hCtx.fill();
+            if (isTip) {
+              hCtx.strokeStyle = 'rgba(16,185,129,0.4)';
+              hCtx.lineWidth = 1 * dpr;
+              hCtx.beginPath();
+              hCtx.arc(px, py, (6 + Math.sin(t * 2.4 + idx) * 1.5) * dpr, 0, Math.PI * 2);
+              hCtx.stroke();
+            }
+          });
+
+          // Tactile pinch vector between thumb (4) and index (8)
+          const p4 = proj[4], p8 = proj[8];
+          hCtx.strokeStyle = 'rgba(217,119,6,0.55)';
+          hCtx.setLineDash([3 * dpr, 3 * dpr]);
+          hCtx.lineWidth = 1.1 * dpr;
+          hCtx.beginPath();
+          hCtx.moveTo(p4[0], p4[1]);
+          hCtx.lineTo(p8[0], p8[1]);
+          hCtx.stroke();
+          hCtx.setLineDash([]);
+
+          // Throttled numeric HUD update
+          const now = performance.now();
+          if (heroTelemetry && now - lastHudTick > 140) {
+            lastHudTick = now;
+            const px = (Math.sin(t * 0.42) * 42.8).toFixed(1).padStart(5, '+');
+            const py = (Math.cos(t * 0.31) * -19.4).toFixed(1);
+            const dist = Math.hypot(p4[0] - p8[0], p4[1] - p8[1]) / dpr;
+            heroTelemetry.textContent = `YAW:${px}° GRIP:${dist.toFixed(0)}MM SYNC:LOCKED`;
+          }
+        }
+
+        function heroLoop() {
+          if (heroVisible && !reduceMotion && !document.hidden) {
+            phase += 0.016;
+            drawHeroFrame(phase);
+          }
+          heroRaf = requestAnimationFrame(heroLoop);
+        }
+
+        drawHeroFrame(0.65);
+        if (!reduceMotion && 'IntersectionObserver' in window) {
+          const heroObs = new IntersectionObserver((entries) => {
+            heroVisible = entries[0].isIntersecting;
+          }, { threshold: 0.02 });
+          heroObs.observe(heroCanvas);
+          heroLoop();
+        } else if (!reduceMotion) {
+          heroLoop();
+        }
+      }
+
+      /* 3c. Screen 1 Divergence Visualizer */
+      const GAP_DATA = [
+        { title: '01 KITCHENS', delta: 'UNLOGGED VARIANCE: 22%', aLabel: 'PREPPED', bLabel: 'POS SOLD', cLabel: 'TRIM / WASTE', aW: 388, bW: 302, cW: 86 },
+        { title: '02 CONSTRUCTION', delta: 'UNVERIFIED STATES: 50%', aLabel: 'CONTRACTED', bLabel: 'ACCEPTED PAY', cLabel: 'CLAIM DRIFT', aW: 388, bW: 194, cW: 194 },
+        { title: '03 MECHANICS', delta: 'DROPPED FAULTS: 86%', aLabel: 'ECU EMITTED', bLabel: 'JOB LOGGED', cLabel: 'LOST SIGNAL', aW: 388, bW: 54, cW: 334 }
+      ];
+      const gapRows = document.querySelectorAll('.gap-row');
+      let gapIdx = 0, gapTimer = null;
+      function selectGap(idx) {
+        const d = GAP_DATA[idx];
+        if (!d) return;
+        gapIdx = idx;
+        gapRows.forEach((r) => r.classList.toggle('active', Number(r.dataset.gap) === idx));
+        const gTitle = document.getElementById('gapSignalTitle');
+        const gDelta = document.getElementById('gapDeltaVal');
+        const gLA = document.getElementById('gapLabelA');
+        const gLB = document.getElementById('gapLabelB');
+        const gLC = document.getElementById('gapLabelC');
+        const gBA = document.getElementById('gapBarA');
+        const gBB = document.getElementById('gapBarB');
+        const gBC = document.getElementById('gapBarC');
+        if (gTitle) gTitle.textContent = d.title;
+        if (gDelta) gDelta.textContent = d.delta;
+        if (gLA) gLA.textContent = d.aLabel;
+        if (gLB) gLB.textContent = d.bLabel;
+        if (gLC) gLC.textContent = d.cLabel;
+        if (gBA) gBA.setAttribute('width', String(d.aW));
+        if (gBB) gBB.setAttribute('width', String(d.bW));
+        if (gBC) {
+          gBC.setAttribute('x', String(112 + d.bW));
+          gBC.setAttribute('width', String(d.cW));
+        }
+      }
+      if (gapRows.length) {
+        gapRows.forEach((row) => row.addEventListener('click', () => {
+          clearInterval(gapTimer);
+          selectGap(Number(row.dataset.gap));
+        }));
+        if (!reduceMotion) {
+          gapTimer = setInterval(() => {
+            if (!document.hidden) selectGap((gapIdx + 1) % GAP_DATA.length);
+          }, 4200);
         }
       }
 
@@ -2025,9 +2410,12 @@
 
       /* 6. Staircase Step Selection */
       const stepCards = document.querySelectorAll('.step-card');
+      const staircaseBeam = document.getElementById('staircaseBeam');
       stepCards.forEach((card) => {
         card.addEventListener('click', () => {
           stepCards.forEach((c) => c.classList.toggle('active', c === card));
+          const stepNum = Number(card.dataset.step) || 0;
+          if (staircaseBeam) staircaseBeam.style.width = ((stepNum + 1) * 20) + '%';
         });
       });
 
@@ -2123,55 +2511,90 @@
 
       function drawWaveform(p) {
         if (!ctx || !canvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const cssW = canvas.clientWidth || 960;
+        const cssH = 168;
+        if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
+          canvas.width = Math.round(cssW * dpr);
+          canvas.height = Math.round(cssH * dpr);
+        }
         const w = canvas.width;
         const h = canvas.height;
         ctx.clearRect(0, 0, w, h);
 
-        ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.055)';
         ctx.lineWidth = 1;
         for (let x = 0; x <= w; x += w / 10) {
           ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
         }
-        [38, 86, 126].forEach((y) => {
+        [44 * dpr, 98 * dpr, 142 * dpr].forEach((y) => {
           ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
         });
 
-        ctx.strokeStyle = 'rgba(244,244,245,0.82)';
-        ctx.lineWidth = 1.6;
+        // Glowing gradient area under IMU kinematics trace
+        const grad = ctx.createLinearGradient(0, 12 * dpr, 0, 72 * dpr);
+        grad.addColorStop(0, 'rgba(244,244,245,0.22)');
+        grad.addColorStop(1, 'rgba(244,244,245,0)');
         ctx.beginPath();
-        for (let i = 0; i <= 220; i++) {
-          const t = i / 220;
+        ctx.moveTo(0, 44 * dpr);
+        for (let i = 0; i <= 240; i++) {
+          const t = i / 240;
           const x = t * w;
           const env = Math.exp(-Math.pow((t - 0.34) / 0.16, 2)) + 0.65 * Math.exp(-Math.pow((t - 0.68) / 0.12, 2));
-          const y = 38 - Math.sin(t * 48) * 24 * env;
+          const y = 44 * dpr - Math.sin(t * 48) * 26 * dpr * env;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, 72 * dpr);
+        ctx.lineTo(0, 72 * dpr);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(244,244,245,0.88)';
+        ctx.lineWidth = 1.6 * dpr;
+        ctx.beginPath();
+        for (let i = 0; i <= 240; i++) {
+          const t = i / 240;
+          const x = t * w;
+          const env = Math.exp(-Math.pow((t - 0.34) / 0.16, 2)) + 0.65 * Math.exp(-Math.pow((t - 0.68) / 0.12, 2));
+          const y = 44 * dpr - Math.sin(t * 48) * 26 * dpr * env;
           if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
         ctx.stroke();
 
+        // Stepped BOM deduction trace
         ctx.strokeStyle = '#10B981';
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 1.6 * dpr;
         ctx.beginPath();
-        for (let i = 0; i <= 220; i++) {
-          const t = i / 220;
+        for (let i = 0; i <= 240; i++) {
+          const t = i / 240;
           const x = t * w;
-          const step = t < 0.25 ? 74 : (t < 0.52 ? 84 : (t < 0.76 ? 94 : 98));
+          const step = (t < 0.25 ? 84 : (t < 0.52 ? 96 : (t < 0.76 ? 108 : 114))) * dpr;
           if (i === 0) ctx.moveTo(x, step); else ctx.lineTo(x, step);
         }
         ctx.stroke();
 
+        // Deterministic gate step line
         ctx.strokeStyle = '#D97706';
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 1.6 * dpr;
         ctx.beginPath();
-        ctx.moveTo(0, 134);
-        ctx.lineTo(w * 0.92, 134);
-        ctx.lineTo(w * 0.92, 118);
-        ctx.lineTo(w, 118);
+        ctx.moveTo(0, 150 * dpr);
+        ctx.lineTo(w * 0.92, 150 * dpr);
+        ctx.lineTo(w * 0.92, 132 * dpr);
+        ctx.lineTo(w, 132 * dpr);
         ctx.stroke();
 
-        const px = (p / 100) * w;
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = 1.5;
+        // Playhead glow beam & sample dot
+        const pt = p / 100;
+        const px = pt * w;
+        ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+        ctx.lineWidth = 1.5 * dpr;
         ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, h); ctx.stroke();
+
+        const envAtP = Math.exp(-Math.pow((pt - 0.34) / 0.16, 2)) + 0.65 * Math.exp(-Math.pow((pt - 0.68) / 0.12, 2));
+        const kinY = 44 * dpr - Math.sin(pt * 48) * 26 * dpr * envAtP;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(px, kinY, 3.2 * dpr, 0, Math.PI * 2); ctx.fill();
       }
 
       function renderPWE(p) {
@@ -2253,6 +2676,115 @@
         });
       }
       renderPWE(25);
+      window.addEventListener('resize', () => renderPWE(progress));
+
+      // Gentle auto-play on PWE oscilloscope while scrolled in view until user scrubs
+      if (canvas && !reduceMotion && 'IntersectionObserver' in window) {
+        let pweUserLocked = false;
+        if (pweSlider) pweSlider.addEventListener('input', () => { pweUserLocked = true; });
+        kfChips.forEach((c) => c.addEventListener('click', () => { pweUserLocked = true; }));
+        if (pwePlayBtn) pwePlayBtn.addEventListener('click', () => { pweUserLocked = true; });
+        const pweObs = new IntersectionObserver((entries) => {
+          if (pweUserLocked) return;
+          if (entries[0].isIntersecting) {
+            if (!playing) {
+              playing = true;
+              if (pwePlayBtn) pwePlayBtn.textContent = 'Pause';
+              tick();
+            }
+          } else if (playing) {
+            playing = false;
+            cancelAnimationFrame(rafId);
+            if (pwePlayBtn) pwePlayBtn.textContent = 'Play';
+          }
+        }, { threshold: 0.2 });
+        pweObs.observe(canvas);
+      }
+
+      /* 8b. Horizon Orbital Trajectory Canvas (#horizonCanvas) */
+      const horizonCanvas = document.getElementById('horizonCanvas');
+      if (horizonCanvas) {
+        const zCtx = horizonCanvas.getContext('2d');
+        const STARS = Array.from({ length: 56 }, (_, idx) => ({
+          x: ((idx * 137.5) % 100) / 100,
+          y: ((idx * 73.1) % 85) / 100,
+          r: (idx % 3 === 0 ? 1.4 : 0.9),
+          a: 0.18 + (idx % 5) * 0.12
+        }));
+        let zVisible = false, zT = 0;
+
+        function sizeHorizon() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const rect = horizonCanvas.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            horizonCanvas.width = Math.round(rect.width * dpr);
+            horizonCanvas.height = Math.round(rect.height * dpr);
+          }
+        }
+        sizeHorizon();
+        window.addEventListener('resize', sizeHorizon);
+
+        function drawHorizon(t) {
+          const w = horizonCanvas.width, h = horizonCanvas.height;
+          if (!w || !h || !zCtx) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          zCtx.clearRect(0, 0, w, h);
+
+          // Parallax starfield
+          STARS.forEach((s, i) => {
+            const sx = ((s.x + t * 0.002 * (i % 2 === 0 ? 1 : 0.6)) % 1) * w;
+            const sy = s.y * h;
+            zCtx.fillStyle = `rgba(255,255,255,${s.a})`;
+            zCtx.beginPath();
+            zCtx.arc(sx, sy, s.r * dpr, 0, Math.PI * 2);
+            zCtx.fill();
+          });
+
+          // Hyperbolic EDL entry arc toward Martian horizon right
+          const p0x = w * 0.56, p0y = h * 0.14;
+          const cpx = w * 0.78, cpy = h * 0.22;
+          const p1x = w * 0.88, p1y = h * 0.78;
+          zCtx.strokeStyle = 'rgba(217,119,6,0.38)';
+          zCtx.lineWidth = 1.2 * dpr;
+          zCtx.setLineDash([4 * dpr, 6 * dpr]);
+          zCtx.beginPath();
+          zCtx.moveTo(p0x, p0y);
+          zCtx.quadraticCurveTo(cpx, cpy, p1x, p1y);
+          zCtx.stroke();
+          zCtx.setLineDash([]);
+
+          // Sliding orbital descent vehicle marker along quadratic curve
+          const u = (t * 0.14) % 1;
+          const mu = 1 - u;
+          const bx = mu * mu * p0x + 2 * mu * u * cpx + u * u * p1x;
+          const by = mu * mu * p0y + 2 * mu * u * cpy + u * u * p1y;
+          zCtx.fillStyle = '#F59E0B';
+          zCtx.beginPath();
+          zCtx.arc(bx, by, 3.2 * dpr, 0, Math.PI * 2);
+          zCtx.fill();
+          zCtx.strokeStyle = 'rgba(245,158,11,0.45)';
+          zCtx.lineWidth = 1 * dpr;
+          zCtx.beginPath();
+          zCtx.arc(bx, by, (7 + Math.sin(t * 4) * 2) * dpr, 0, Math.PI * 2);
+          zCtx.stroke();
+        }
+
+        function zLoop() {
+          if (zVisible && !reduceMotion && !document.hidden) {
+            zT += 0.016;
+            drawHorizon(zT);
+          }
+          requestAnimationFrame(zLoop);
+        }
+        drawHorizon(0.5);
+        if (!reduceMotion && 'IntersectionObserver' in window) {
+          const zObs = new IntersectionObserver((entries) => {
+            zVisible = entries[0].isIntersecting;
+          }, { threshold: 0.05 });
+          zObs.observe(horizonCanvas);
+          zLoop();
+        }
+      }
 
       /* 9. Briefing Modal & Mailto / HubSpot Fallback */
       const modal = document.getElementById('briefingModal');

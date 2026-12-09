@@ -78,15 +78,11 @@ A 10.0s reference trace across four synchronized layers:
 
 Lab data teaches clean examples. Real jobs teach the work. Read working engineering notes on commercial variance, deterministic approval gates, the Physical Work Episode format, and commercial dataset licensing boundaries at https://antigrav.si/research.
 
-### Leadership
+### Founder
 
-A small company, led by the people who run it.
+- **Founder & Executive:** Ganga Singh — Founded Antigravity Analytics and leads operations, architecture, and field deployments day to day. (https://www.linkedin.com/in/g-singh-01)
 
-- **Founder:** Ganga Singh — Founded Antigravity Analytics and runs it day to day, as the company's founder and only executive. (https://www.linkedin.com/in/g-singh-01)
-- **Director:** Gurbachan Singh Grover — Director of Antigravity Analytics Private Limited.
-- **Director:** Gurpreet Singh — Director of Antigravity Analytics Private Limited.
-
-Antigravity Analytics Private Limited is incorporated in India and recognised by DPIIT as a startup. It operates from Ontario, Canada.
+Antigravity Analytics Private Limited is incorporated in India and authorised as a startup by DPIIT. It operates from Ontario, Canada.
 
 ## 05 / The Horizon
 
